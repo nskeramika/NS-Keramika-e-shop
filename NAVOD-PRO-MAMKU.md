@@ -48,6 +48,7 @@
 - Nejlépe ve dne u okna, bez blesku.
 - Jeden výrobek na fotce, klidné a jednobarevné pozadí.
 - Fotku můžeš nahrát přímo z mobilu, nemusíš ji nijak zmenšovat ani upravovat.
+- Fotky z iPhonu: pokud by se fotka nešla nahrát (formát HEIC), pošli si ji přes Zprávy nebo ji ulož jako JPEG.
 
 ## 6. Když se něco pokazí
 

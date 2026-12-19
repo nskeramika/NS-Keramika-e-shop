@@ -116,7 +116,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   params.set('locale', 'cs');
   params.set('success_url', `${origin}/objednavka/dekujeme?session_id={CHECKOUT_SESSION_ID}`);
   params.set('cancel_url', `${origin}/objednavka/zruseno`);
-  params.set('phone_number_collection[enabled]', 'true');
+  params.set('phone_number_collection[enabled]', shippingId === 'address' ? 'true' : 'false');
   params.set('billing_address_collection', 'auto');
 
   if (shippingId === 'address') {

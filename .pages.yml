@@ -4,7 +4,7 @@ media:
     icon: Image01
     input: src/assets/products
     output: /src/assets/products
-    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
     maxsize: 15MB
     rename: safe
 

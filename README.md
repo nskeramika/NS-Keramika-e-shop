@@ -10,6 +10,7 @@ Jednoduchý, rychlý a vkusný e-shop pro ruční keramiku. Statický frontend v
 - **Košík:** v prohlížeči (localStorage), bez registrace zákazníka
 - **Platby:** Stripe Checkout (karta, Apple Pay/Google Pay)
 - **Doprava:** Zásilkovna – výdejní místo (widget) nebo doručení na adresu
+- **Sklad:** počet kusů je informativní; po objednávce se stav upraví ručně v Pages CMS (návod pro mamku to popisuje)
 - **Objednávkový e-mail:** volitelně přes Resend (zdarma do 100 e-mailů/den) + Stripe webhook
 - **Hosting:** Cloudflare Pages (zdarma), build z GitHubu
 
