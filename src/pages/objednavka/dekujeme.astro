@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Děkujeme za objednávku" description="Vaše objednávka byla úspěšně zaplacena." noindex>
+  <section class="pb-24 pt-20 md:pt-24">
+    <div class="wrap max-w-2xl text-center">
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-surface text-4xl ring-1 ring-line">✓</div>
+      <span class="eyebrow mt-8 justify-center">Objednávka přijata</span>
+      <h1 class="text-[clamp(40px,5vw,64px)] leading-[1.03] tracking-[-0.03em]">Děkujeme!</h1>
+      <p class="mx-auto mt-5 max-w-[48ch] text-lg text-muted">
+        Vaše platba proběhla úspěšně. Potvrzení objednávky vám dorazí na e-mail. Ozvu se vám, jakmile začnu balit nebo vyrábět.
+      </p>
+      <div class="mt-8 rounded-2xl border border-line bg-surface p-6 text-left text-sm text-muted">
+        <p class="mb-1"><strong class="text-ink">NS keramika</strong> · {site.owner}</p>
+        <p>V případě dotazů napište na <a class="underline underline-offset-2 hover:text-clay" href={`mailto:${site.email}`}>{site.email}</a> nebo zavolejte <a class="underline underline-offset-2 hover:text-clay" href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+      <a class="btn btn-primary mt-8" href="/eshop">Zpět do e-shopu</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  try {
+    localStorage.removeItem('ns-keramika-cart-v1');
+    localStorage.removeItem('ns-keramika-pickup-v1');
+    window.dispatchEvent(new Event('cart:change'));
+  } catch (e) {}
+</script>

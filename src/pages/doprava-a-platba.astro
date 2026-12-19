@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, SHIPPING } from '../data/site';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Doprava a platba" description="Možnosti dopravy a platby v e-shopu NS keramika.">
+  <section class="pb-20 pt-14 md:pt-16">
+    <div class="wrap">
+      <span class="eyebrow">Informace</span>
+      <h1 class="text-[clamp(40px,4.8vw,64px)] leading-[1.03] tracking-[-0.03em]">Doprava a platba</h1>
+
+      <div class="prose-legal mt-10">
+        <h2>Doprava</h2>
+        <p>Objednávky posílám prostřednictvím Zásilkovny po celé České republice. Při objednávce si vyberete:</p>
+        <ul>
+          {SHIPPING.map((option) => (
+            <li><strong>{option.label}</strong> — {option.price} Kč. {option.note}</li>
+          ))}
+          <li><strong>Osobní odběr</strong> ve {site.address.city} po předchozí domluvě — zdarma.</li>
+        </ul>
+
+        <h2>Kdy zboží dorazí</h2>
+        <p>
+          Kusy skladem odesílám obvykle do 2–3 pracovních dnů od zaplacení. Zboží označené „na objednávku“ vyrábím obvykle do 14 pracovních dnů, celková doba dodání je tedy cca 3 týdny. Zásilkovna doručuje zpravidla do 1–2 dnů od expedice.
+        </p>
+
+        <h2>Platba</h2>
+        <p>
+          Platit můžete kartou (Visa, Mastercard) nebo platebními metodami dostupnými ve Stripe Checkout (např. Apple Pay / Google Pay). Platba probíhá zabezpečeně přes Stripe, údaje o kartě se ke mně nedostanou.
+        </p>
+        <p>
+          Ceny zboží i dopravy jsou v českých korunách a jsou konečné.
+        </p>
+
+        <h2>Balné</h2>
+        <p>
+          Keramiku balím pečlivě, aby cestu zvládla bez újmy. Pokud by přesto dorazil kus poškozený, ozvěte se prosím co nejdříve na <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

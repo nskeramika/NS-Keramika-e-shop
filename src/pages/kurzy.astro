@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Keramické kurzy" description="Individuální kurzy na hrnčířském kruhu v dílně NS keramika.">
+  <section class="pb-16 pt-14 md:pt-16">
+    <div class="wrap grid gap-12 lg:grid-cols-[1fr_.9fr] lg:gap-16">
+      <div>
+        <span class="eyebrow">Keramické kurzy</span>
+        <h1 class="max-w-[14ch] text-[clamp(42px,5.2vw,70px)] leading-[1.03] tracking-[-0.03em]">
+          Zkusit si to na vlastní ruce.
+        </h1>
+        <p class="mt-6 max-w-[54ch] text-lg text-muted">
+          Připravila jsem pro vás kurzy na hrnčířském kruhu s doplňkem modelování nebo dotvoření předem vytočeného korpusu. Můžete vytvořit téměř cokoli…
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-surface p-6">
+            <div class="text-xs uppercase tracking-[0.14em] text-muted">Individuální kurz</div>
+            <div class="mt-2 font-display text-3xl">1,5 hodiny</div>
+            <div class="mt-1 text-muted">900 Kč s materiálem a výpalem</div>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface p-6">
+            <div class="text-xs uppercase tracking-[0.14em] text-muted">Maximálně</div>
+            <div class="mt-2 font-display text-3xl">3 osoby</div>
+            <div class="mt-1 text-muted">v jedné skupině</div>
+          </div>
+        </div>
+
+        <div class="prose-legal mt-8">
+          <p>
+            Kurzy doporučuji s návazností dalších domluvených hodin cca po dvou týdnech, z důvodu dekorování.
+          </p>
+          <p>
+            Společně s rezervací mi nezapomeňte sdělit počet osob. Rezervaci vám potvrdíme e-mailem.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={`mailto:${site.email}?subject=${encodeURIComponent('Rezervace keramického kurzu')}`}>Rezervovat kurz e-mailem</a>
+          <a class="btn btn-ghost" href={site.phoneHref}>Zavolat {site.phone}</a>
+        </div>
+      </div>
+
+      <aside class="rounded-[28px] border border-line bg-surface p-7 md:p-9">
+        <h2 class="font-display text-3xl leading-tight">Aktuální termíny</h2>
+        <p class="mt-4 text-muted">Momentálně nenabízím žádné volné termíny. Napište mi ale klidně — domluvíme se na novém termínu.</p>
+        <div class="mt-6 border-t border-line pt-6">
+          <h3 class="font-display text-2xl">Kurz probíhá</h3>
+          <ul class="mt-3 space-y-2 text-muted">
+            <li>• v dílně ve Svojetice, Habrová, č.e. 285</li>
+            <li>• hlína, materiál i výpal jsou v ceně</li>
+            <li>• maximálně 3 osoby v kurzu</li>
+            <li>• hotové výrobky si vyzvednete po výpalu</li>
+          </ul>
+        </div>
+        <div class="mt-6 border-t border-line pt-6 text-sm text-muted">
+          <p class="mb-1"><strong class="text-ink">NS keramika</strong></p>
+          <p>{site.address.street}</p>
+          <p>{site.address.zip} {site.address.city}</p>
+          <p class="mt-3"><a class="underline underline-offset-4 hover:text-clay" href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p><a class="underline underline-offset-4 hover:text-clay" href={site.phoneHref}>{site.phone}</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

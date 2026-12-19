@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { sortProducts } from '../lib/products';
+import { CATEGORIES } from '../data/site';
+
+export const prerender = true;
+
+const all = await getCollection('products', ({ data }) => data.published);
+const products = sortProducts(all);
+
+const categories = CATEGORIES.filter((category) =>
+  products.some((product) => product.data.category === category.value),
+);
+
+---
+
+<BaseLayout title="E-shop" description="Keramika z dílny NS keramika — hrnky, mísy, dekorace a dárky z hlíny. Ručně točené, každý kus originál.">
+  <section class="pb-16 pt-14 md:pb-20 md:pt-16">
+    <div class="wrap">
+      <span class="eyebrow">E-shop</span>
+      <h1 class="text-[clamp(44px,5.4vw,72px)] leading-[1.02] tracking-[-0.03em]">Z mé dílny</h1>
+      <p class="mt-5 max-w-[56ch] text-lg text-muted">
+        Všechny kusy jsou točené ručně na hrnčířském kruhu. Když některý není skladem, vyrobím ho na objednávku — obvykle do tří týdnů.
+      </p>
+
+      {products.length ? (
+        <>
+          {categories.length > 1 && (
+            <div class="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filtr podle kategorie">
+              <button type="button" class="rounded-full border border-ink bg-ink px-5 py-2 text-sm text-cream transition-colors" data-filter="all" aria-pressed="true">Vše</button>
+              {categories.map((category) => (
+                <button type="button" class="rounded-full border border-line px-5 py-2 text-sm transition-colors hover:border-ink" data-filter={category.value} aria-pressed="false">
+                  {category.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div class="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => (
+              <ProductCard product={product} eager={index < 3} />
+            ))}
+          </div>
+        </>
+      ) : (
+        <p class="mt-10 rounded-2xl border border-line bg-surface p-8 text-muted">Zatím tu nejsou žádné zveřejněné výrobky.</p>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-product-card]'));
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      filterButtons.forEach((b) => {
+        const active = b === button;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-cream', active);
+        b.classList.toggle('border-ink', active);
+        b.classList.toggle('border-line', !active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      cards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.hidden = !show;
+      });
+    });
+  });
+</script>

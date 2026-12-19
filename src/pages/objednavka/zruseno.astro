@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Platba zrušena" description="Platba objednávky nebyla dokončena." noindex>
+  <section class="pb-24 pt-20 md:pt-24">
+    <div class="wrap max-w-2xl text-center">
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-surface text-3xl ring-1 ring-line">↺</div>
+      <span class="eyebrow mt-8 justify-center">Platba nebyla dokončena</span>
+      <h1 class="text-[clamp(40px,5vw,64px)] leading-[1.03] tracking-[-0.03em]">Nevadí, zboží zůstalo v košíku.</h1>
+      <p class="mx-auto mt-5 max-w-[48ch] text-lg text-muted">
+        Platbu můžete kdykoli zopakovat. Jestli se něco pokazilo, ozvěte se mi a domluvíme se.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a class="btn btn-primary" href="/kosik">Vrátit se do košíku</a>
+        <a class="btn btn-ghost" href={`mailto:${site.email}`}>Napsat e-mail</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

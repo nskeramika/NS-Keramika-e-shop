@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Ochrana osobních údajů" description="Jak NS keramika zpracovává osobní údaje zákazníků.">
+  <section class="pb-20 pt-14 md:pt-16">
+    <div class="wrap">
+      <span class="eyebrow">Právní informace</span>
+      <h1 class="text-[clamp(40px,4.8vw,64px)] leading-[1.03] tracking-[-0.03em]">Ochrana osobních údajů</h1>
+      <p class="mt-4 text-sm text-muted">Účinné od 19. 12. 2026</p>
+
+      <div class="prose-legal mt-10">
+        <h2>1. Správce osobních údajů</h2>
+        <p>
+          Správcem je <strong>{site.owner} – NS keramika</strong>, se sídlem {site.address.street}, {site.address.zip} {site.address.city}.
+          Kontaktovat mě můžete na e-mailu <a href={`mailto:${site.email}`}>{site.email}</a> nebo telefonu <a href={site.phoneHref}>{site.phone}</a>.
+        </p>
+
+        <h2>2. Jaké údaje zpracovávám</h2>
+        <ul>
+          <li>jméno a příjmení,</li>
+          <li>e-mailová adresa,</li>
+          <li>telefonní číslo,</li>
+          <li>doručovací adresa nebo výdejní místo Zásilkovny,</li>
+          <li>údaje o objednávce a provedené platbě.</li>
+        </ul>
+        <p>
+          Platební údaje (číslo karty) zpracovává výhradně poskytovatel platebních služeb Stripe; já k nim nemám přístup.
+        </p>
+
+        <h2>3. Proč a na základě čeho údaje zpracovávám</h2>
+        <p>
+          Osobní údaje zpracovávám za účelem vyřízení objednávky, doručení zboží, komunikace se zákazníkem a plnění zákonných povinností (zejména daňových a účetních). Právním základem je plnění kupní smlouvy, plnění právní povinnosti a v případě zasílání novinek můj oprávněný zájem nebo váš souhlas.
+        </p>
+
+        <h2>4. Komu údaje předávám</h2>
+        <p>Osobní údaje předávám pouze v rozsahu nezbytném pro dodání a platbu:</p>
+        <ul>
+          <li>Stripe Payments Europe, Ltd. – zpracování platby,</li>
+          <li>Zásilkovna s.r.o. (Packeta) – doručení zásilky,</li>
+          <li>poskytovatel hostingu Cloudflare a e-mailových služeb, pokud je využívána notifikace objednávek.</li>
+        </ul>
+        <p>Údaje nepředávám třetím stranám pro marketingové účely bez vašeho souhlasu.</p>
+
+        <h2>5. Doba uchování</h2>
+        <p>
+          Údaje o objednávkách uchovávám po dobu potřebnou pro vyřízení objednávky a následně po dobu stanovenou právními předpisy (zpravidla 10 let pro účetní a daňové účely). Kontaktní údaje pro zasílání novinek uchovávám do odvolání souhlasu.
+        </p>
+
+        <h2>6. Vaše práva</h2>
+        <p>
+          Máte právo na přístup k osobním údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost, vznesení námitky a odvolání souhlasu. Práva můžete uplatnit e-mailem na <a href={`mailto:${site.email}`}>{site.email}</a>. Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz).
+        </p>
+
+        <h2>7. Cookies a lokální úložiště</h2>
+        <p>
+          E-shop nepoužívá reklamní ani analytické cookies třetích stran. Košík a vybrané výdejní místo ukládám do lokálního úložiště vašeho prohlížeče, aby obsah košíku zůstal zachován i po obnovení stránky. Tyto údaje neopouštějí vaše zařízení a nejsou mi přístupné.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

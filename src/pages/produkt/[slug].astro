@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import {
+  badgeClass,
+  badgeText,
+  formatPrice,
+  maxForCart,
+  sortProducts,
+  stockText,
+} from '../../lib/products';
+import { site } from '../../data/site';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', ({ data }) => data.published);
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const p = product.data;
+const { Content } = await render(product);
+const max = maxForCart(product);
+const soldOut = p.status === 'sold_out';
+
+const all = await getCollection('products', ({ data }) => data.published);
+const related = sortProducts(all.filter((item) => item.id !== product.id)).slice(0, 3);
+const hasBody = Boolean(product.body?.trim());
+---
+
+<BaseLayout title={p.title} description={p.description}>
+  <section class="pb-16 pt-10 md:pb-20 md:pt-12">
+    <div class="wrap">
+      <nav class="mb-8 text-sm text-muted" aria-label="Drobečková navigace">
+        <a href="/" class="hover:text-clay">Domů</a>
+        <span class="mx-2">/</span>
+        <a href="/eshop" class="hover:text-clay">E-shop</a>
+        <span class="mx-2">/</span>
+        <span class="text-ink">{p.title}</span>
+      </nav>
+
+      <div class="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+        <div class="relative overflow-hidden rounded-[28px] border border-line bg-sand">
+          <span class={badgeClass(product)}>{badgeText(product)}</span>
+          <Image
+            src={p.image}
+            alt={p.imageAlt ?? p.title}
+            width={900}
+            format="webp"
+            quality={86}
+            class="aspect-[4/4.2] w-full object-cover"
+            loading="eager"
+          />
+        </div>
+
+        <div class="flex flex-col lg:py-4">
+          <h1 class="text-[clamp(38px,4.6vw,58px)] leading-[1.04] tracking-[-0.03em]">{p.title}</h1>
+          <p class="mt-3 text-lg text-muted">{p.description}</p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <span class="text-3xl font-semibold tracking-tight">{formatPrice(p.price)}</span>
+            <span class="rounded-full bg-surface px-3 py-1 text-[13px] text-muted ring-1 ring-line">{stockText(product)}</span>
+          </div>
+
+          {hasBody && (
+            <div class="mt-6 space-y-4 text-muted">
+              <Content />
+            </div>
+          )}
+
+          <div class="mt-8 rounded-2xl border border-line bg-surface p-5">
+            {soldOut ? (
+              <div>
+                <p class="mb-4 text-sm text-muted">Tento kus je momentálně vyprodaný. Napište mi a domluvíme se na novém.</p>
+                <a
+                  class="btn btn-primary w-full"
+                  href={`mailto:${site.email}?subject=${encodeURIComponent(`Zájem o ${p.title}`)}`}
+                >
+                  Napsat o tento kus
+                </a>
+              </div>
+            ) : (
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="inline-flex items-center rounded-full border border-line bg-cream">
+                  <button type="button" class="h-11 w-11 rounded-full text-xl leading-none hover:bg-sand" data-qty-step="-1" aria-label="Snížit množství">−</button>
+                  <input
+                    type="number"
+                    class="w-12 appearance-none bg-transparent text-center text-base font-medium outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    value="1"
+                    min="1"
+                    max={max > 0 ? max : undefined}
+                    inputmode="numeric"
+                    data-qty-input
+                    aria-label="Množství"
+                  />
+                  <button type="button" class="h-11 w-11 rounded-full text-xl leading-none hover:bg-sand" data-qty-step="1" aria-label="Zvýšit množství">+</button>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-primary flex-1"
+                  data-add-to-cart
+                  data-slug={product.id}
+                  data-title={p.title}
+                  data-price={p.price}
+                  data-image={p.image.src}
+                  data-alt={p.imageAlt ?? p.title}
+                  data-max={max}
+                >
+                  Přidat do košíku
+                </button>
+              </div>
+            )}
+            <p class="mt-4 text-xs leading-relaxed text-muted">
+              {p.status === 'made_to_order'
+                ? 'Kus vyrábím na objednávku — obvykle do 3 týdnů. Po dokončení zásilku odešlu Zásilkovnou.'
+                : 'Skladem odesílám obvykle do 2–3 pracovních dnů. Doprava Zásilkovnou na výdejní místo nebo na adresu.'}
+            </p>
+          </div>
+
+          <ul class="mt-7 space-y-2 text-sm text-muted">
+            <li>✓ Ručně točeno na hrnčířském kruhu</li>
+            <li>✓ Každý kus je originál — barva i tvar se mohou mírně lišit</li>
+            <li>✓ Bezpečné zabalení pro dopravu</li>
+            <li>✓ Platba kartou přes zabezpečené Stripe</li>
+          </ul>
+
+          <a class="link-arrow mt-8 self-start" href="/eshop">← Zpět do e-shopu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="border-t border-line bg-surface py-16 md:py-20">
+      <div class="wrap">
+        <div class="mb-9 flex items-end justify-between gap-5">
+          <h2 class="text-[clamp(30px,3.4vw,42px)] leading-tight tracking-[-0.02em]">Další kousky z dílny</h2>
+          <a class="link-arrow" href="/eshop">Všechny výrobky →</a>
+        </div>
+        <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((item) => <ProductCard product={item} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

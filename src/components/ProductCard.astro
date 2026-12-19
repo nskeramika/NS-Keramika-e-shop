@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../lib/products';
+import { badgeClass, badgeText, formatPrice, maxForCart } from '../lib/products';
+
+interface Props {
+  product: Product;
+  eager?: boolean;
+}
+
+const { product, eager = false } = Astro.props;
+const p = product.data;
+const href = `/produkt/${product.id}`;
+---
+
+<article class="card flex flex-col" data-product-card data-category={p.category}>
+  <a href={href} class="relative block aspect-[4/4.4] overflow-hidden bg-sand">
+    <span class={badgeClass(product)}>{badgeText(product)}</span>
+    <Image
+      src={p.image}
+      alt={p.imageAlt ?? p.title}
+      width={700}
+      format="webp"
+      quality={82}
+      class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </a>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-2xl leading-tight">
+      <a href={href} class="transition-colors hover:text-clay">{p.title}</a>
+    </h3>
+    <p class="mt-1 text-sm text-muted">{p.description}</p>
+    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+      <span class="text-lg font-semibold">{formatPrice(p.price)}</span>
+      {p.status === 'sold_out' ? (
+        <a
+          href={`mailto:info@nskeramika.cz?subject=${encodeURIComponent(`Zájem o ${p.title}`)}`}
+          class="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:bg-ink hover:text-cream"
+        >
+          Mám zájem
+        </a>
+      ) : (
+        <button
+          type="button"
+          class="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-ink hover:bg-ink hover:text-cream"
+          data-add-to-cart
+          data-slug={product.id}
+          data-title={p.title}
+          data-price={p.price}
+          data-image={p.image.src}
+          data-alt={p.imageAlt ?? p.title}
+          data-max={maxForCart(product)}
+          aria-label={`Přidat ${p.title} do košíku`}
+        >
+          Do košíku
+        </button>
+      )}
+    </div>
+  </div>
+</article>

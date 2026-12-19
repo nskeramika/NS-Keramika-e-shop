@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Návod pro mamku – NS keramika</title>
+<style>
+  :root { --cream:#f7f1e8; --surface:#fffcf7; --ink:#2b2420; --muted:#74665b; --clay:#b56242; --line:#ded2c2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; line-height:1.65; }
+  main { max-width:820px; margin:0 auto; padding:48px 24px 72px; }
+  h1 { font-family:Georgia,serif; font-size:clamp(34px,5vw,52px); line-height:1.08; letter-spacing:-.02em; margin:0 0 8px; }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 32px; }
+  h2 { font-family:Georgia,serif; font-size:26px; margin:40px 0 12px; }
+  p, li { color:var(--muted); }
+  li { margin-bottom:6px; }
+  strong { color:var(--ink); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:24px 28px; margin:20px 0; }
+  .step { border-left:3px solid var(--clay); padding-left:18px; margin:18px 0; }
+  .steps { padding-left:22px; }
+  .steps li { margin-bottom:10px; }
+  .tip { background:#fff4ec; border:1px solid #efd4c3; border-radius:16px; padding:16px 20px; margin:20px 0; }
+  .tip p { color:#7a4228; margin:0; }
+  .actions { margin:0 0 28px; }
+  button { border:1px solid var(--ink); background:var(--ink); color:var(--cream); border-radius:999px; padding:12px 22px; font:inherit; cursor:pointer; }
+  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  @media print {
+    body { background:#fff; }
+    main { max-width:none; padding:0; }
+    .actions { display:none; }
+    .card, .tip { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="actions"><button type="button" onclick="window.print()">Vytisknout návod</button></div>
+  <h1>Návod pro mamku</h1>
+  <p class="lead">Jak přidávat keramiku do nového e-shopu NS keramika. Zvládneš to z počítače i z mobilu.</p>
+
+  <h2>1. Přihlášení</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>Otevři <strong>app.pagescms.org</strong>.</li>
+      <li>Přihlas se e-mailem, na který jsi dostala pozvánku (musí to být stejný e-mail).</li>
+      <li>Otevři projekt <strong>ns-keramika</strong>.</li>
+      <li>Vlevo uvidíš <strong>Keramika (produkty)</strong> a <strong>Fotky produktů</strong>.</li>
+    </ol>
+  </div>
+
+  <h2>2. Přidat nový výrobek</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>Klikni na <strong>Keramika (produkty)</strong> → <strong>New entry</strong> (nebo <strong>Přidat</strong>).</li>
+      <li>Vyplň formulář:</li>
+    </ol>
+    <div class="step">
+      <p><strong>Název</strong> – např. „Hrnek na kávu“.<br>
+      <strong>Cena (Kč)</strong> – jen číslo, např. 320.<br>
+      <strong>Krátký popis</strong> – 1–2 věty pro zákazníka.<br>
+      <strong>Stav</strong> – Skladem / Na objednávku / Vyprodáno.<br>
+      <strong>Počet kusů skladem</strong> – kolik kusů máš na dílně. U „Na objednávku“ můžeš nechat 0.<br>
+      <strong>Fotka</strong> – klikni na Upload / Vybrat a vyber fotku z telefonu. Max. 15 MB, web si ji sám zmenší.<br>
+      <strong>Popis fotky</strong> – krátce, co je na fotce.<br>
+      <strong>Kategorie</strong> – kam výrobek patří.<br>
+      <strong>Zobrazit na úvodní stránce</strong> – zapni, pokud má být na hlavní stránce.<br>
+      <strong>Pořadí</strong> – menší číslo = zobrazí se dřív.<br>
+      <strong>Zveřejněno</strong> – nech zapnuto.</p>
+    </div>
+    <ol class="steps" start="3">
+      <li>Klikni na <strong>Save</strong> (Uložit).</li>
+      <li>Počkej 1–2 minuty a obnov stránku e-shopu. Výrobek se objeví sám.</li>
+    </ol>
+  </div>
+
+  <h2>3. Změnit cenu nebo stav</h2>
+  <div class="card">
+    <ul>
+      <li>Otevři výrobek, přepiš cenu nebo počet kusů a klikni na <strong>Save</strong>.</li>
+      <li>Když je poslední kus pryč, nastav <strong>Stav</strong> na <strong>Vyprodáno</strong> a počet kusů na 0.</li>
+      <li>Když chceš výrobek skrýt, vypni <strong>Zveřejněno</strong>.</li>
+    </ul>
+  </div>
+
+  <h2>4. Když přijde objednávka</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>Dorazí ti e-mail <strong>„Nová objednávka #… – NS keramika“</strong>. (Když nedorazí, podívej se do <strong>Stripe Dashboard → Payments</strong>.)</li>
+      <li>Najdeš tam, co si zákazník koupil, způsob dopravy, <strong>výdejní místo Zásilkovny</strong> (nebo adresu) a kontakt.</li>
+      <li>Keramiku pečlivě zabal a pošli Zásilkovnou.</li>
+      <li>Po odeslání sniž počet kusů v produktu (nebo nastav <strong>Vyprodáno</strong>).</li>
+      <li>Obsahuje-li objednávka kus <strong>„Na objednávku“</strong>, vyrob ho a odešli, až bude hotový (obvykle do 3 týdnů).</li>
+    </ol>
+  </div>
+
+  <h2>5. Jak fotit</h2>
+  <div class="tip">
+    <p>Nejlépe ve dne u okna, bez blesku. Jeden výrobek na fotce, klidné jednobarevné pozadí. Fotku nahraj přímo z mobilu — nemusíš ji zmenšovat ani upravovat.</p>
+  </div>
+
+  <h2>6. Když se něco pokazí</h2>
+  <div class="card">
+    <p>Zkus kliknout na <strong>Save</strong> znovu — rozepsané změny se uchovají v prohlížeči jako koncept. Když se web neaktualizuje nebo se objeví chyba, napiš [jméno] na [e-mail] nebo zavolej [telefon].</p>
+  </div>
+
+  <footer>NS keramika · Návod pro správu e-shopu</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '/eshop', label: 'E-shop' },
+  { href: '/o-mne', label: 'O mně' },
+  { href: '/kurzy', label: 'Kurzy' },
+  { href: '/kontakt', label: 'Kontakt' },
+];
+---
+
+<div class="bg-ink px-4 py-2 text-center text-[12px] uppercase tracking-[0.08em] text-cream">
+  Ručně točená keramika z dílny ve Svojetice&nbsp;·&nbsp; Každý kus je originál
+</div>
+
+<header class="sticky top-0 z-30 border-b border-line bg-cream/90 backdrop-blur-md">
+  <div class="wrap flex h-[78px] items-center justify-between gap-4">
+    <a href="/" class="flex items-baseline gap-2.5">
+      <strong class="font-display text-[27px] font-semibold leading-none tracking-tight">NS keramika</strong>
+      <span class="hidden text-[11px] uppercase tracking-[0.16em] text-muted lg:inline">{site.owner}</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 text-[15px] md:flex" aria-label="Hlavní navigace">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="py-1 transition-colors hover:text-clay"
+          aria-current={Astro.url.pathname.startsWith(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <details class="relative md:hidden">
+        <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-line text-lg" aria-label="Otevřít menu">
+          ☰
+        </summary>
+        <nav class="absolute right-0 top-12 z-50 w-56 rounded-2xl border border-line bg-surface p-2 shadow-xl" aria-label="Mobilní navigace">
+          {links.map((link) => (
+            <a href={link.href} class="block rounded-xl px-4 py-2.5 text-[15px] hover:bg-cream">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </details>
+
+      <a
+        href="/kosik"
+        class="flex items-center gap-2 rounded-full border border-ink px-4 py-2 text-sm transition-colors hover:bg-ink hover:text-cream"
+        aria-label="Otevřít košík"
+      >
+        Košík
+        <span
+          data-cart-count
+          class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-clay px-1.5 text-[11px] font-semibold text-cream"
+        >0</span>
+      </a>
+    </div>
+  </div>
+</header>

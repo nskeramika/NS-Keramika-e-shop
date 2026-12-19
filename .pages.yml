@@ -1,0 +1,87 @@
+media:
+  - name: products
+    label: Fotky produktů
+    icon: Image01
+    input: src/assets/products
+    output: /src/assets/products
+    categories: [image]
+    maxsize: 15MB
+    rename: safe
+
+content:
+  - name: products
+    label: Keramika (produkty)
+    icon: ShoppingBag01
+    type: collection
+    path: src/content/products
+    filename: '{slug}.md'
+    view:
+      fields: [title, price, status, stock, featured]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Název
+        type: string
+        required: true
+      - name: price
+        label: Cena (Kč)
+        type: number
+        required: true
+        options:
+          min: 0
+          step: 1
+      - name: description
+        label: Krátký popis
+        type: text
+        required: true
+      - name: status
+        label: Stav
+        type: select
+        required: true
+        default: in_stock
+        options:
+          values:
+            - { value: in_stock, label: Skladem }
+            - { value: made_to_order, label: Na objednávku (cca 3 týdny) }
+            - { value: sold_out, label: Vyprodáno }
+      - name: stock
+        label: Počet kusů skladem
+        type: number
+        default: 0
+        description: Počet kusů, které máte fyzicky skladem. U „Na objednávku“ můžete nechat 0.
+        options:
+          min: 0
+          step: 1
+      - name: image
+        label: Fotka
+        type: image
+        required: true
+      - name: imageAlt
+        label: Popis fotky
+        type: string
+        description: Krátký popis toho, co je na fotce (např. „Hnědá glazovaná mísa“).
+      - name: category
+        label: Kategorie
+        type: select
+        default: ostatni
+        options:
+          values:
+            - { value: misy, label: Mísy a servírování }
+            - { value: hrnky, label: Hrnky a džbány }
+            - { value: dekorace, label: Dekorace a svícny }
+            - { value: ostatni, label: Ostatní }
+      - name: featured
+        label: Zobrazit na úvodní stránce
+        type: boolean
+        default: false
+      - name: order
+        label: Pořadí (menší číslo = dřív)
+        type: number
+        default: 100
+      - name: published
+        label: Zveřejněno
+        type: boolean
+        default: true
+      - name: body
+        label: Delší popis
+        type: rich-text

@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SHIPPING } from '../data/site';
+
+export const prerender = true;
+
+const packetaKey = import.meta.env.PUBLIC_PACKETA_API_KEY ?? '';
+const shippingOptions = SHIPPING;
+---
+
+<BaseLayout title="Košík" description="Váš košík – NS keramika." noindex>
+  <section class="pb-20 pt-14 md:pt-16">
+    <div class="wrap" data-cart-root data-packeta-key={packetaKey}>
+      <span class="eyebrow">Košík</span>
+      <h1 class="text-[clamp(40px,4.8vw,64px)] leading-[1.03] tracking-[-0.03em]">Váš výběr</h1>
+      <p class="mt-5 max-w-[54ch] text-muted">
+        Zkontrolujte prosím výběr, vyberte způsob dopravy a pokračujte k bezpečné platbě kartou.
+      </p>
+
+      <div class="mt-10 rounded-[28px] border border-line bg-surface p-10 text-center" data-cart-empty hidden>
+        <div class="font-display text-3xl">Košík je zatím prázdný</div>
+        <p class="mx-auto mt-3 max-w-[40ch] text-muted">Podívejte se na aktuální kusy z dílny a něco si vyberte.</p>
+        <a class="btn btn-primary mt-6" href="/eshop">Přejít do e-shopu</a>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-[1.25fr_.75fr]" data-cart-content hidden>
+        <div>
+          <div class="rounded-[28px] border border-line bg-surface p-6 md:p-8">
+            <h2 class="font-display text-3xl">Položky v košíku</h2>
+            <div class="mt-5" data-cart-items></div>
+          </div>
+
+          <div class="mt-6 rounded-[28px] border border-line bg-surface p-6 md:p-8">
+            <h2 class="font-display text-3xl">Doprava</h2>
+            <div class="mt-5 space-y-3">
+              {shippingOptions.map((option, index) => (
+                <label class="flex cursor-pointer items-start gap-4 rounded-2xl border border-line p-4 transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-cream">
+                  <input
+                    type="radio"
+                    name="shipping"
+                    value={option.id}
+                    class="mt-1 accent-[#2b2420]"
+                    data-shipping-price={option.price}
+                    data-shipping-label={option.label}
+                    checked={index === 0}
+                  />
+                  <span class="flex-1">
+                    <span class="flex flex-wrap items-baseline justify-between gap-2">
+                      <strong class="font-medium">{option.label}</strong>
+                      <span class="text-sm font-semibold">{option.price} Kč</span>
+                    </span>
+                    <span class="mt-1 block text-sm text-muted">{option.note}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+
+            <div class="mt-6 border-t border-line pt-6" data-pickup-section hidden>
+              <h3 class="font-display text-2xl">Výdejní místo Zásilkovny</h3>
+              <p class="mt-1 text-sm text-muted">Vyberte si místo, kam vám balík doručíme.</p>
+
+              <div class="mt-4" data-pickup-empty>
+                {packetaKey && (
+                  <button type="button" class="btn btn-primary" data-pickup-widget>
+                    Vybrat výdejní místo
+                  </button>
+                )}
+                <div class="mt-3" data-pickup-manual>
+                  {packetaKey && (
+                    <p class="mb-2 text-xs text-muted">Pokud se vám widget nezobrazí, napište výdejní místo ručně:</p>
+                  )}
+                  <label class="block text-sm text-muted">
+                    <span class="mb-1 block">Výdejní místo (název a adresa)</span>
+                    <input type="text" class="field" data-pickup-manual-input placeholder="např. Zásilkovna – Praha, Vinohradská 12" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl border border-line bg-cream p-4" data-pickup-summary hidden>
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div data-pickup-summary-content></div>
+                  <button type="button" class="link-arrow" data-pickup-change>Změnit místo</button>
+                </div>
+              </div>
+
+              <div class="mt-6 grid gap-4 sm:grid-cols-2" data-pickup-contact hidden>
+                <label class="block text-sm text-muted">
+                  <span class="mb-1 block">Jméno a příjmení</span>
+                  <input type="text" class="field" data-customer-name autocomplete="name" required />
+                </label>
+                <label class="block text-sm text-muted">
+                  <span class="mb-1 block">Telefon</span>
+                  <input type="tel" class="field" data-customer-phone autocomplete="tel" inputmode="tel" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-line pt-6" data-address-section hidden>
+              <h3 class="font-display text-2xl">Doručení na adresu</h3>
+              <p class="mt-2 text-sm text-muted">
+                Jméno, adresu a telefon vyplníte na další stránce u platby. Doručujeme po celé ČR.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:sticky lg:top-28 lg:self-start">
+          <div class="rounded-[28px] border border-line bg-surface p-6 md:p-8">
+            <h2 class="font-display text-3xl">Souhrn</h2>
+            <dl class="mt-5 space-y-3 text-[15px]">
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="text-muted">Mezisoučet</dt>
+                <dd data-cart-subtotal>0 Kč</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="text-muted">Doprava</dt>
+                <dd data-cart-shipping>—</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 border-t border-line pt-4 text-lg font-semibold">
+                <dt>Celkem</dt>
+                <dd data-cart-total>0 Kč</dd>
+              </div>
+            </dl>
+
+            <p class="mt-4 text-xs leading-relaxed text-muted">
+              Ceny jsou konečné. Platba probíhá bezpečně kartou přes Stripe. Odesláním objednávky souhlasíte s
+              <a class="underline underline-offset-2 hover:text-clay" href="/obchodni-podminky">obchodními podmínkami</a>.
+            </p>
+
+            <p class="mt-5 rounded-xl bg-[#fbe9e3] px-4 py-3 text-sm text-clay-dark" data-cart-error hidden></p>
+
+            <button type="button" class="btn btn-primary mt-5 w-full" data-checkout-button>
+              Pokračovat k platbě
+            </button>
+
+            <div class="mt-5 flex items-center justify-center gap-2 text-xs text-muted">
+              <span>🔒</span><span>Zabezpečená platba Stripe</span>
+            </div>
+          </div>
+
+          <p class="mt-4 px-2 text-xs leading-relaxed text-muted">
+            Máte otázku k objednávce? Napište na <a class="underline underline-offset-2" href="mailto:info@nskeramika.cz">info@nskeramika.cz</a>.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {packetaKey && <script is:inline src="https://widget.packeta.com/v6/www/js/library.js"></script>}
+</BaseLayout>
+
+<script>
+  import '../scripts/cart-page';
+</script>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, SHIPPING } from '../data/site';
+
+export const prerender = true;
+
+const pickup = SHIPPING.find((s) => s.id === 'pickup')!;
+const address = SHIPPING.find((s) => s.id === 'address')!;
+---
+
+<BaseLayout title="Obchodní podmínky" description="Obchodní podmínky e-shopu NS keramika.">
+  <section class="pb-20 pt-14 md:pt-16">
+    <div class="wrap">
+      <span class="eyebrow">Právní informace</span>
+      <h1 class="text-[clamp(40px,4.8vw,64px)] leading-[1.03] tracking-[-0.03em]">Obchodní podmínky</h1>
+      <p class="mt-4 text-sm text-muted">Účinné od 19. 12. 2026</p>
+
+      <div class="prose-legal mt-10">
+        <h2>1. Provozovatel e-shopu</h2>
+        <p>
+          Internetový obchod provozuje <strong>{site.owner} – NS keramika</strong>, se sídlem {site.address.street}, {site.address.zip} {site.address.city}.
+        </p>
+        <p>
+          <strong>IČO:</strong> {site.ico || '[doplňte IČO]'}{site.dic ? `, DIČ: ${site.dic}` : ''}
+          <br />
+          <strong>E-mail:</strong> <a href={`mailto:${site.email}`}>{site.email}</a>
+          <br />
+          <strong>Telefon:</strong> <a href={site.phoneHref}>{site.phone}</a>
+        </p>
+        <p>
+          Tyto obchodní podmínky upravují práva a povinnosti mezi prodávajícím (provozovatelem) a kupujícím (zákazníkem) při nákupu zboží v internetovém obchodě na adrese www.nskeramika.cz. Ceny jsou platné pro objednávky učiněné prostřednictvím tohoto e-shopu.
+        </p>
+
+        <h2>2. Objednávka a uzavření kupní smlouvy</h2>
+        <p>
+          Zboží je možné objednat prostřednictvím e-shopu. Odesláním objednávky kupující potvrzuje, že se seznámil s těmito obchodními podmínkami a souhlasí s nimi. Objednávka je návrhem kupní smlouvy; kupní smlouva vzniká převzetím objednávky prodávajícím, o čemž prodávající informuje kupujícího na uvedenou e-mailovou adresu.
+        </p>
+        <p>
+          Prodávající si vyhrazuje právo odmítnout vyřízení objednávky, pokud jsou objednací údaje neúplné nebo vzbuzují pochybnost o skutečném úmyslu zákazníka objednat zboží. O odmítnutí prodávající informuje kupujícího e-mailem.
+        </p>
+
+        <h2>3. Cena a platba</h2>
+        <p>
+          Ceny zboží jsou uvedeny v českých korunách (Kč) a jsou konečné. Ke každé objednávce je připočtena cena dopravy dle zvoleného způsobu dopravy. Platba probíhá kartou prostřednictvím platební brány Stripe; způsoby platby dostupné v dané zemi zobrazí Stripe Checkout. Objednávka je závazná od okamžiku úspěšného zaplacení.
+        </p>
+        <p>
+          Daňový doklad je zaslán elektronicky na e-mail uvedený při objednávce.
+        </p>
+
+        <h2>4. Doprava a dodání</h2>
+        <p>
+          Zboží zasíláme prostřednictvím Zásilkovny. Na výběr je:
+        </p>
+        <ul>
+          <li>Zásilkovna – výdejní místo: {pickup.price} Kč,</li>
+          <li>doručení na adresu: {address.price} Kč.</li>
+        </ul>
+        <p>
+          Osobní odběr ve {site.address.city} je možný po předchozí domluvě bez poplatku.
+        </p>
+        <p>
+          Zboží, které je skladem, odesíláme obvykle do 2–3 pracovních dnů od zaplacení. Zboží označené jako „na objednávku“ vyrábím obvykle do 14 pracovních dnů, expedice tedy probíhá do cca 3 týdnů od zaplacení. O expedici vás informuji e-mailem. Zásilka je zpravidla doručena do 1–2 dnů od expedice.
+        </p>
+
+        <h2>5. Odstoupení od kupní smlouvy</h2>
+        <p>
+          Kupující, který je spotřebitelem, má právo odstoupit od smlouvy do 14 dnů od převzetí zboží, a to bez uvedení důvodu. Odstoupení je nutné oznámit písemně na e-mail <a href={`mailto:${site.email}`}>{site.email}</a>. Zboží musí být vráceno nepoškozené, bez známek užívání a opotřebení, nejlépe v původním obalu, nejpozději do 14 dnů od oznámení odstoupení.
+        </p>
+        <p>
+          Po obdržení vráceného zboží vrátím kupujícímu peněžní prostředky nejpozději do 14 dnů od odstoupení od smlouvy, a to stejným způsobem, jakým byla platba provedena, nebo na účet určený kupujícím. Náklady na vrácení zboží nese kupující.
+        </p>
+        <p>
+          Právo na odstoupení se nevztahuje na zboží upravené podle přání spotřebitele nebo pro jeho osobu (zakázková výroba) a na zboží, které podléhá rychlé zkáze, opotřebení nebo zastarání. Vrácené zboží prosím neposílejte na dobírku.
+        </p>
+
+        <h2>6. Reklamace a odpovědnost za vady</h2>
+        <p>
+          Prodávající odpovídá za vady, které má zboží při převzetí. Kupující je povinen zboží při převzetí bez zbytečného odkladu prohlédnout a zjištěné vady neprodleně oznámit.
+        </p>
+        <p>
+          Reklamaci uplatňujte písemně na e-mail <a href={`mailto:${site.email}`}>{site.email}</a>, popište vadu a přiložte doklad o nákupu. Prodávající informuje kupujícího o vyřízení reklamace nejpozději do 5 dnů od jejího obdržení. Reklamované zboží zašlete kompletní, v odpovídajícím obalu, ne na dobírku.
+        </p>
+        <p>
+          Prodávající neodpovídá za škody vzniklé nevhodným používáním zboží, nesprávnou údržbou nebo vnějšími událostmi. Keramika je ručně vyráběný výrobek — drobné odchylky v barvě, glazuře nebo tvaru nejsou vadou, ale vlastností originálního kusu. Zboží je vhodné používat s ohledem na jeho určení; keramiku nedoporučuji vystavovat náhlým změnám teplot.
+        </p>
+
+        <h2>7. Ochrana osobních údajů</h2>
+        <p>
+          Osobní údaje zpracovávám v souladu s nařízením EU 2016/679 (GDPR) a platnými právními předpisy. Podrobnosti najdete na stránce <a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a>.
+        </p>
+
+        <h2>8. Závěrečná ustanovení</h2>
+        <p>
+          Tyto obchodní podmínky se řídí právním řádem České republiky. Případné spory mezi prodávajícím a kupujícím se řídí soudy České republiky; spotřebitel má právo obrátit se také na Českou obchodní inspekci (www.coi.cz) nebo na příslušný mimosoudní orgán.
+        </p>
+        <p>
+          Prodávající si vyhrazuje právo měnit tyto obchodní podmínky. Vztahy vyplývající z objednávky se řídí obchodními podmínkami platnými v den odeslání objednávky.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

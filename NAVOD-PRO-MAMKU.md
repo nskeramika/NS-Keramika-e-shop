@@ -1,0 +1,55 @@
+# Návod pro mamku — jak spravovat e-shop NS keramika
+
+## 1. Přihlášení
+
+1. Otevři **app.pagescms.org**.
+2. Přihlas se e-mailem, na který jsi dostala pozvánku (musí to být stejný e-mail).
+3. Otevři projekt **ns-keramika**.
+4. Vlevo uvidíš **Keramika (produkty)** a **Fotky produktů**.
+
+## 2. Přidat nový výrobek
+
+1. Klikni na **Keramika (produkty)** → **New entry** (nebo **Přidat**).
+2. Vyplň formulář:
+   - **Název** – např. „Hrnek na kávu“.
+   - **Cena (Kč)** – jen číslo, např. `320`.
+   - **Krátký popis** – 1–2 věty, které uvidí zákazník.
+   - **Stav** – vyber **Skladem**, **Na objednávku** nebo **Vyprodáno**.
+   - **Počet kusů skladem** – kolik kusů máš opravdu na dílně. U „Na objednávku“ můžeš nechat 0.
+   - **Fotka** – klikni na **Upload** / **Vybrat**, vyber fotku z telefonu. Max. velikost 15 MB; web si fotku sám zmenší.
+   - **Popis fotky** – krátce, co je na fotce (např. „Hnědá glazovaná mísa“).
+   - **Kategorie** – vyber, kam výrobek patří.
+   - **Zobrazit na úvodní stránce** – zapni, pokud má být kousek na hlavní stránce.
+   - **Pořadí** – menší číslo znamená, že se ukáže dřív.
+   - **Zveřejněno** – nech zapnuto.
+3. Klikni na **Save** (Uložit).
+4. Počkej 1–2 minuty a obnov stránku e-shopu. Výrobek se objeví sám.
+
+## 3. Změnit cenu nebo stav
+
+- Otevři výrobek v **Keramika (produkty)**, přepiš cenu nebo počet kusů a klikni na **Save**.
+- Když je poslední kus pryč, nastav **Stav** na **Vyprodáno** a počet kusů na 0.
+- Když chceš výrobek úplně skrýt, vypni **Zveřejněno**.
+
+## 4. Když přijde objednávka
+
+1. Dorazí ti e-mail s předmětem **„Nová objednávka #… – NS keramika“**.
+   (Když e-mail nedorazí, podívej se do **Stripe Dashboard → Payments**.)
+2. V objednávce najdeš:
+   - co si zákazník koupil,
+   - způsob dopravy a **výdejní místo Zásilkovny** (nebo adresu),
+   - e-mail a telefon zákazníka.
+3. Keramiku pečlivě zabal a pošli Zásilkovnou.
+4. Po odeslání sniž počet kusů v produktu (nebo nastav **Vyprodáno**).
+5. Obsahuje-li objednávka kus **„Na objednávku“**, vyrob ho a odešli, až bude hotový (obvykle do 3 týdnů).
+
+## 5. Jak fotit
+
+- Nejlépe ve dne u okna, bez blesku.
+- Jeden výrobek na fotce, klidné a jednobarevné pozadí.
+- Fotku můžeš nahrát přímo z mobilu, nemusíš ji nijak zmenšovat ani upravovat.
+
+## 6. Když se něco pokazí
+
+- Zkus kliknout na **Save** znovu. Rozepsané změny se uchovají v prohlížeči jako koncept.
+- Když se web neaktualizuje nebo se objeví chyba, napiš [jméno] na [e-mail] nebo zavolej [telefon].
