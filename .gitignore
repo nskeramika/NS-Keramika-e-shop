@@ -17,4 +17,5 @@ node_modules/
 
 # wrangler
 .wrangler/
+worker/
 .dev.vars
