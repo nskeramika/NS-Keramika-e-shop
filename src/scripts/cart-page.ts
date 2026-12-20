@@ -29,7 +29,6 @@ declare global {
 
 const PICKUP_KEY = 'ns-keramika-pickup-v1';
 
-const root = document.querySelector<HTMLElement>('[data-cart-root]');
 const emptyEl = document.querySelector<HTMLElement>('[data-cart-empty]');
 const contentEl = document.querySelector<HTMLElement>('[data-cart-content]');
 const itemsEl = document.querySelector<HTMLElement>('[data-cart-items]');
@@ -45,13 +44,14 @@ const pickupEmpty = document.querySelector<HTMLElement>('[data-pickup-empty]');
 const pickupChange = document.querySelector<HTMLButtonElement>('[data-pickup-change]');
 const pickupManual = document.querySelector<HTMLElement>('[data-pickup-manual]');
 const pickupManualInput = document.querySelector<HTMLInputElement>('[data-pickup-manual-input]');
+const pickupManualNote = document.querySelector<HTMLElement>('[data-pickup-manual-note]');
 const pickupWidgetBtn = document.querySelector<HTMLButtonElement>('[data-pickup-widget]');
 const nameInput = document.querySelector<HTMLInputElement>('[data-customer-name]');
 const phoneInput = document.querySelector<HTMLInputElement>('[data-customer-phone]');
 const checkoutBtn = document.querySelector<HTMLButtonElement>('[data-checkout-button]');
 const errorEl = document.querySelector<HTMLElement>('[data-cart-error]');
 
-const packetaKey = root?.dataset.packetaKey ?? '';
+let packetaKey = '';
 
 function getSelectedShipping(): { id: string; price: number; label: string } {
   const checked = document.querySelector<HTMLInputElement>('input[name="shipping"]:checked');
@@ -194,9 +194,11 @@ function renderSections(): void {
 
   if (pickupExtended()) {
     if (pickupManual) pickupManual.hidden = true;
+    if (pickupManualNote) pickupManualNote.hidden = true;
     if (pickupWidgetBtn) pickupWidgetBtn.hidden = false;
   } else {
     if (pickupManual) pickupManual.hidden = !isPickup;
+    if (pickupManualNote) pickupManualNote.hidden = !isPickup;
     if (pickupWidgetBtn) pickupWidgetBtn.hidden = true;
   }
 }
@@ -304,6 +306,22 @@ window.addEventListener('storage', (event) => {
   if (event.key === 'ns-keramika-cart-v1') render();
 });
 window.addEventListener('load', renderSections);
+
+async function loadRuntimeConfig(): Promise<void> {
+  try {
+    const response = await fetch('/api/config', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = (await response.json()) as { packetaApiKey?: unknown };
+    if (typeof data.packetaApiKey === 'string') {
+      packetaKey = data.packetaApiKey.trim();
+      renderSections();
+    }
+  } catch {
+    /* statický náhled bez API – zůstane ruční zadání */
+  }
+}
+
+void loadRuntimeConfig();
 
 if (checkoutBtn) {
   checkoutBtn.addEventListener('click', async () => {

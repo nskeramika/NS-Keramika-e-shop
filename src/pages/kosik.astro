@@ -4,13 +4,12 @@ import { SHIPPING } from '../data/site';
 
 export const prerender = true;
 
-const packetaKey = import.meta.env.PUBLIC_PACKETA_API_KEY ?? '';
 const shippingOptions = SHIPPING;
 ---
 
 <BaseLayout title="Košík" description="Váš košík – NS keramika." noindex>
   <section class="pb-20 pt-14 md:pt-16">
-    <div class="wrap" data-cart-root data-packeta-key={packetaKey}>
+    <div class="wrap" data-cart-root>
       <span class="eyebrow">Košík</span>
       <h1 class="text-[clamp(40px,4.8vw,64px)] leading-[1.03] tracking-[-0.03em]">Váš výběr</h1>
       <p class="mt-5 max-w-[54ch] text-muted">
@@ -60,15 +59,11 @@ const shippingOptions = SHIPPING;
               <p class="mt-1 text-sm text-muted">Vyberte si místo, kam vám balík doručíme.</p>
 
               <div class="mt-4" data-pickup-empty>
-                {packetaKey && (
-                  <button type="button" class="btn btn-primary" data-pickup-widget>
-                    Vybrat výdejní místo
-                  </button>
-                )}
+                <button type="button" class="btn btn-primary" data-pickup-widget hidden>
+                  Vybrat výdejní místo
+                </button>
                 <div class="mt-3" data-pickup-manual>
-                  {packetaKey && (
-                    <p class="mb-2 text-xs text-muted">Pokud se vám widget nezobrazí, napište výdejní místo ručně:</p>
-                  )}
+                  <p class="mb-2 text-xs text-muted" data-pickup-manual-note hidden>Pokud se vám widget nezobrazí, napište výdejní místo ručně:</p>
                   <label class="block text-sm text-muted">
                     <span class="mb-1 block">Výdejní místo (název a adresa)</span>
                     <input type="text" class="field" data-pickup-manual-input placeholder="např. Zásilkovna – Praha, Vinohradská 12" />
@@ -146,7 +141,7 @@ const shippingOptions = SHIPPING;
     </div>
   </section>
 
-  {packetaKey && <script is:inline src="https://widget.packeta.com/v6/www/js/library.js"></script>}
+  <script is:inline src="https://widget.packeta.com/v6/www/js/library.js"></script>
 </BaseLayout>
 
 <script>
