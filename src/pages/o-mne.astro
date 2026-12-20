@@ -1,18 +1,23 @@
 ---
 import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import about from '../assets/site/about.jpg';
-import hero from '../assets/site/hero.jpg';
 
 export const prerender = true;
+
+const entry = await getEntry('pages', 'o-mne');
+if (!entry) throw new Error('Chybí obsah stránky O mně.');
+const { Content } = await render(entry);
+const page = entry.data;
+if (!page.image) throw new Error('Chybí fotka na stránce O mně.');
 ---
 
-<BaseLayout title="O mně" description="Daniela Doskočilová a NS keramika — příběh ruční keramiky točené na hrnčířském kruhu od roku 1993.">
+<BaseLayout title={page.title} description="Daniela Doskočilová a NS keramika — příběh ruční keramiky točené na hrnčířském kruhu od roku 1993.">
   <section class="pb-10 pt-14 md:pt-16">
     <div class="wrap">
       <span class="eyebrow">O mně</span>
       <h1 class="max-w-[17ch] text-[clamp(42px,5.2vw,72px)] leading-[1.03] tracking-[-0.03em]">
-        Příběh NS keramika
+        {page.heading}
       </h1>
     </div>
   </section>
@@ -21,8 +26,8 @@ export const prerender = true;
     <div class="wrap grid items-start gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
       <div class="relative lg:sticky lg:top-28">
         <Image
-          src={about}
-          alt="Hnědá keramická mísa se spirálovým vzorem"
+          src={page.image}
+          alt={page.imageAlt ?? page.heading ?? page.title}
           width={760}
           format="webp"
           quality={84}
@@ -40,31 +45,11 @@ export const prerender = true;
         </div>
       </div>
 
-      <div class="space-y-5 text-muted">
-        <p class="text-lg text-ink">
-          V roce 1993 jsem se začala věnovat keramice pod vedením Štěpánky Baškové, která mě zasvětila v oboru točíř. Pod Štěpánkou jsem pracovala 16 let výhradně jako točířka.
-        </p>
-        <p>
-          Okolnosti kolem uzavření manufaktury mě donutily přejít do úplně jiného oboru. Po deseti letech jsem si však uvědomila, jak moc mi tato práce chybí a v únoru 2019 jsem začala s vlastní tvorbou pro přátele, i když začátky nebyly vůbec jednoduché. Chybělo zázemí a má tvorba začínala v obývacím pokoji, kuchyni a když přálo počasí, tvořila jsem na zahradě.
-        </p>
-        <p>
-          Ve firmě, kde jsem toho času byla zaměstnaná (a stále v ní pracuji), jsem dostala velkorysou nabídku v podobě umístění keramické pece. Má seberealizace mohla začít… Nikdy jsem si nemyslela, že budu jednou svým točeným výrobkům dávat kompletní tvář a už vůbec, že je budu schopna nabízet na trh.
-        </p>
-        <p>
-          Na podzim 2021 jsme vytvořili zázemí a nový začátek je zde… V tomto případě se mi osvědčilo přísloví „nikdy neříkej nikdy“.
-        </p>
-        <blockquote class="border-l-2 border-clay py-1 pl-5 font-display text-[28px] leading-tight text-ink">
-          „Nikdy není pozdě tvořit si svůj sen.“
-        </blockquote>
-        <p>
-          Baví mě dekorativní i užitková keramika. V obou případech si člověk může hrát s fantazií. Ráda experimentuji. V tomto případě je největším zážitkem, když otvíráte pec a do poslední chvíle nevíte, jak váš experiment dopadl. A většinou jste příjemně překvapeni.
-        </p>
-        <p>
-          Většinou není ani problém vytvořit zboží na zakázku dle přání zákazníka. Vytvářím mísy, vázy, svícny v podobě andělů, koulí a dalších specifických tvarů, poštovní schránky, hrnky, čajové servisy, džbány, popelníky, pítka pro ptáky, formy na kuře a bábovku, květináče, dózy na med a koření, a spoustu dalšího.
-        </p>
-        <p>
-          Mimo jiné pořádám terapie hlínou, na kterých zájemci úplně ztratí pojem o čase a vnějších starostech. Můžete se osobně přijet a podívat na mou tvorbu v zázemí, kam sama chodím odpočívat a vypínat hlavu.
-        </p>
+      <div>
+        <p class="text-lg text-ink">{page.lead}</p>
+        <div class="page-prose mt-5">
+          <Content />
+        </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
           <a class="btn btn-primary" href="/eshop">Prohlédnout e-shop</a>
@@ -76,20 +61,20 @@ export const prerender = true;
 
   <section class="border-t border-line bg-surface py-16">
     <div class="wrap grid items-center gap-10 md:grid-cols-[1fr_1fr]">
-      <Image
-        src={hero}
-        alt="Dvě keramické mísy s barevnou glazurou"
-        width={760}
-        format="webp"
-        quality={82}
-        class="aspect-[4/3] w-full rounded-[28px] object-cover"
-      />
+      {page.bottomImage && (
+        <Image
+          src={page.bottomImage}
+          alt={page.bottomImageAlt ?? 'Keramika z dílny NS keramika'}
+          width={760}
+          format="webp"
+          quality={82}
+          class="aspect-[4/3] w-full rounded-[28px] object-cover"
+        />
+      )}
       <div>
         <span class="eyebrow">Tvorba s láskou</span>
-        <h2 class="text-[clamp(30px,3.6vw,44px)] leading-tight tracking-[-0.02em]">Od hlíny k hotovému kusu</h2>
-        <p class="mt-4 text-muted">
-          Od točení na kruhu přes sušení, první výpal, glazování a druhý výpal až po finální kontrolu. Proto se každý kus může v drobnostech lišit — a proto je originál.
-        </p>
+        <h2 class="text-[clamp(30px,3.6vw,44px)] leading-tight tracking-[-0.02em]">{page.bottomTitle}</h2>
+        <p class="mt-4 text-muted">{page.bottomText}</p>
       </div>
     </div>
   </section>

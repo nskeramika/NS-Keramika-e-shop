@@ -19,4 +19,51 @@ const products = defineCollection({
     }),
 });
 
-export const collections = { products };
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      heading: z.string().optional(),
+
+      // Domů
+      heroEyebrow: z.string().optional(),
+      heroTitleBefore: z.string().optional(),
+      heroTitleAccent: z.string().optional(),
+      heroLead: z.string().optional(),
+      heroImage: image().optional(),
+      heroImageAlt: z.string().optional(),
+      heroNoteTitle: z.string().optional(),
+      heroNoteText: z.string().optional(),
+      productsTitle: z.string().optional(),
+      productsText: z.string().optional(),
+      aboutTitle: z.string().optional(),
+      aboutText1: z.string().optional(),
+      aboutText2: z.string().optional(),
+      aboutQuote: z.string().optional(),
+      aboutImage: image().optional(),
+      aboutImageAlt: z.string().optional(),
+      coursesTitle: z.string().optional(),
+      coursesText: z.string().optional(),
+      coursesButton: z.string().optional(),
+
+      // O mně
+      lead: z.string().optional(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      bottomTitle: z.string().optional(),
+      bottomText: z.string().optional(),
+      bottomImage: image().optional(),
+      bottomImageAlt: z.string().optional(),
+
+      // Kurzy
+      priceTitle: z.string().optional(),
+      priceNote: z.string().optional(),
+      maxTitle: z.string().optional(),
+      maxNote: z.string().optional(),
+      asideTitle: z.string().optional(),
+      asideText: z.string().optional(),
+    }),
+});
+
+export const collections = { products, pages };

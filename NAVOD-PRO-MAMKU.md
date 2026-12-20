@@ -5,7 +5,7 @@
 1. Otevři **app.pagescms.org**.
 2. Přihlas se e-mailem, na který jsi dostala pozvánku (musí to být stejný e-mail).
 3. Otevři projekt **ns-keramika**.
-4. Vlevo uvidíš **Keramika (produkty)** a **Fotky produktů**.
+4. Vlevo uvidíš **Keramika (produkty)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Fotky produktů** a **Fotky na web**.
 
 ## 2. Přidat nový výrobek
 
@@ -31,7 +31,15 @@
 - Když je poslední kus pryč, nastav **Stav** na **Vyprodáno** a počet kusů na 0.
 - Když chceš výrobek úplně skrýt, vypni **Zveřejněno**.
 
-## 4. Když přijde objednávka
+## 4. Úprava textů a fotek na webu
+
+1. Vlevo klikni na **Úvodní stránka**, **O mně** nebo **Kurzy**.
+2. Přepiš text v polích, případně vyměň fotku (klikni na **Upload** / **Vybrat**).
+3. Klikni na **Save**. Po 1–2 minutách se změna objeví na webu.
+
+Produktové fotky patří do knihovny **Fotky produktů**, fotky na úvodní stránce a v sekci O mně do **Fotky na web**. Obchodní podmínky a ochranu osobních údajů zatím nech na [jméno].
+
+## 5. Když přijde objednávka
 
 1. Dorazí ti e-mail s předmětem **„Nová objednávka #… – NS keramika“**.
    (Když e-mail nedorazí, podívej se do **Stripe Dashboard → Payments**.)
@@ -43,14 +51,14 @@
 4. Po odeslání sniž počet kusů v produktu (nebo nastav **Vyprodáno**).
 5. Obsahuje-li objednávka kus **„Na objednávku“**, vyrob ho a odešli, až bude hotový (obvykle do 3 týdnů).
 
-## 5. Jak fotit
+## 6. Jak fotit
 
 - Nejlépe ve dne u okna, bez blesku.
 - Jeden výrobek na fotce, klidné a jednobarevné pozadí.
 - Fotku můžeš nahrát přímo z mobilu, nemusíš ji nijak zmenšovat ani upravovat.
 - Fotky z iPhonu: pokud by se fotka nešla nahrát (formát HEIC), pošli si ji přes Zprávy nebo ji ulož jako JPEG.
 
-## 6. Když se něco pokazí
+## 7. Když se něco pokazí
 
 - Zkus kliknout na **Save** znovu. Rozepsané změny se uchovají v prohlížeči jako koncept.
 - Když se web neaktualizuje nebo se objeví chyba, napiš [jméno] na [e-mail] nebo zavolej [telefon].

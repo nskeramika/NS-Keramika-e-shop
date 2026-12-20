@@ -7,6 +7,14 @@ media:
     extensions: [jpg, jpeg, png, webp]
     maxsize: 15MB
     rename: safe
+  - name: site
+    label: Fotky na web
+    icon: Image02
+    input: src/assets/site
+    output: /src/assets/site
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 15MB
+    rename: safe
 
 content:
   - name: products
@@ -84,4 +92,159 @@ content:
         default: true
       - name: body
         label: Delší popis
+        type: rich-text
+
+  - name: home
+    label: Úvodní stránka
+    icon: Home01
+    type: file
+    path: src/content/pages/home.md
+    operations: false
+    fields:
+      - name: title
+        hidden: true
+        type: string
+      - name: heroEyebrow
+        label: Malý nápis nad nadpisem
+        type: string
+      - name: heroTitleBefore
+        label: Hlavní nadpis – první část
+        type: string
+      - name: heroTitleAccent
+        label: Hlavní nadpis – zvýrazněné slovo
+        type: string
+      - name: heroLead
+        label: Úvodní text pod nadpisem
+        type: text
+      - name: heroImage
+        label: Hlavní fotka
+        type: image
+        required: true
+        options:
+          media: site
+      - name: heroImageAlt
+        label: Popis hlavní fotky
+        type: string
+      - name: heroNoteTitle
+        label: Štítek na fotce – nadpis
+        type: string
+      - name: heroNoteText
+        label: Štítek na fotce – text
+        type: string
+      - name: productsTitle
+        label: Nadpis sekce výrobků
+        type: string
+      - name: productsText
+        label: Text pod nadpisem výrobků
+        type: text
+      - name: aboutTitle
+        label: Nadpis sekce O mé tvorbě
+        type: string
+      - name: aboutText1
+        label: Odstavec o tvorbě 1
+        type: text
+      - name: aboutText2
+        label: Odstavec o tvorbě 2
+        type: text
+      - name: aboutQuote
+        label: Citát bez uvozovek
+        type: string
+      - name: aboutImage
+        label: Fotka v sekci O mé tvorbě
+        type: image
+        required: true
+        options:
+          media: site
+      - name: aboutImageAlt
+        label: Popis fotky v sekci O mé tvorbě
+        type: string
+      - name: coursesTitle
+        label: Nadpis sekce kurzů
+        type: string
+      - name: coursesText
+        label: Text sekce kurzů
+        type: text
+      - name: coursesButton
+        label: Tlačítko kurzů
+        type: string
+
+  - name: about
+    label: O mně
+    icon: UserCircle01
+    type: file
+    path: src/content/pages/o-mne.md
+    operations: false
+    fields:
+      - name: title
+        hidden: true
+        type: string
+      - name: heading
+        label: Nadpis stránky
+        type: string
+      - name: lead
+        label: Úvodní odstavec
+        type: text
+      - name: image
+        label: Hlavní fotka
+        type: image
+        required: true
+        options:
+          media: site
+      - name: imageAlt
+        label: Popis hlavní fotky
+        type: string
+      - name: body
+        label: Příběh
+        type: rich-text
+      - name: bottomTitle
+        label: Nadpis spodní sekce
+        type: string
+      - name: bottomText
+        label: Text spodní sekce
+        type: text
+      - name: bottomImage
+        label: Fotka spodní sekce
+        type: image
+        options:
+          media: site
+      - name: bottomImageAlt
+        label: Popis fotky spodní sekce
+        type: string
+
+  - name: kurzy
+    label: Kurzy
+    icon: Calendar01
+    type: file
+    path: src/content/pages/kurzy.md
+    operations: false
+    fields:
+      - name: title
+        hidden: true
+        type: string
+      - name: heading
+        label: Nadpis stránky
+        type: string
+      - name: lead
+        label: Úvodní text
+        type: text
+      - name: priceTitle
+        label: Cena – horní řádek
+        type: string
+      - name: priceNote
+        label: Cena – spodní řádek
+        type: string
+      - name: maxTitle
+        label: Maximálně – horní řádek
+        type: string
+      - name: maxNote
+        label: Maximálně – spodní řádek
+        type: string
+      - name: asideTitle
+        label: Nadpis v postranním panelu
+        type: string
+      - name: asideText
+        label: Text v postranním panelu
+        type: text
+      - name: body
+        label: Doplňující texty
         type: rich-text

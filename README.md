@@ -6,6 +6,7 @@ Jednoduchý, rychlý a vkusný e-shop pro ruční keramiku. Statický frontend v
 
 - **Frontend:** Astro 5 + Tailwind CSS 4, vlastní teplý design (krémová, hlína, olivová)
 - **Produkty:** Markdown soubory v `src/content/products/`, spravované přes Pages CMS
+- **Texty a fotky na webu:** úvodní stránka, O mně a Kurzy jsou v `src/content/pages/` a dají se upravovat ve stejném formuláři v Pages CMS
 - **Fotky:** nahrané přímo z mobilu do `src/assets/products/`, při buildu se automaticky zmenší a převedou na WebP
 - **Košík:** v prohlížeči (localStorage), bez registrace zákazníka
 - **Platby:** Stripe Checkout (karta, Apple Pay/Google Pay)
@@ -43,6 +44,7 @@ wrangler.toml               Cloudflare Pages nastavení (nodejs_compat)
 src/
   components/               Header, Footer, ProductCard
   content/products/         jednotlivé produkty (Markdown)
+  content/pages/            texty a fotky úvodní stránky, O mně a Kurzů
   data/site.ts              kontakty, ceny dopravy, kategorie
   layouts/BaseLayout.astro  hlavní šablona, SEO, fonty
   lib/                      pomocné funkce (ceny, stav skladu, env)
@@ -135,8 +137,8 @@ Nejdřív vše v **Test mode** (v Stripe Dashboard přepínač vpravo nahoře).
 
 1. Přihlas se na [app.pagescms.org](https://app.pagescms.org) svým **GitHub** účtem.
 2. Nainstaluj GitHub App na účet, kde je repozitář, a otevři projekt `ns-keramika`.
-3. Pages CMS načte `.pages.yml`; vlevo se objeví **Keramika (produkty)** a **Fotky produktů**.
-4. Otevři existující produkt, zkontroluj pole, případně přidej nový.
+3. Pages CMS načte `.pages.yml`; vlevo se objeví **Keramika (produkty)**, **Úvodní stránka**, **O mně**, **Kurzy** a dvě knihovny fotek (**Fotky produktů**, **Fotky na web**).
+4. Otevři existující produkt nebo některou ze stránek, zkontroluj pole, případně přidej nový výrobek.
 5. **Pozvat mamku:** v projektu otevři **Collaborators** → **Invite collaborator** → zadej její e-mail. Mamka dostane pozvánku e-mailem, přihlásí se stejnou adresou a **nepotřebuje GitHub účet** — jen formulář.
 
 Podrobný návod pro ni je v [`NAVOD-PRO-MAMKU.md`](./NAVOD-PRO-MAMKU.md) a v krátké printable verzi na `/navod-pro-mamku.html` (jakmile web poběží).

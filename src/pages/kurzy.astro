@@ -1,42 +1,43 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 
 export const prerender = true;
+
+const entry = await getEntry('pages', 'kurzy');
+if (!entry) throw new Error('Chybí obsah stránky Kurzy.');
+const { Content } = await render(entry);
+const page = entry.data;
 ---
 
-<BaseLayout title="Keramické kurzy" description="Individuální kurzy na hrnčířském kruhu v dílně NS keramika.">
+<BaseLayout title={page.title} description="Individuální kurzy na hrnčířském kruhu v dílně NS keramika.">
   <section class="pb-16 pt-14 md:pt-16">
     <div class="wrap grid gap-12 lg:grid-cols-[1fr_.9fr] lg:gap-16">
       <div>
         <span class="eyebrow">Keramické kurzy</span>
         <h1 class="max-w-[14ch] text-[clamp(42px,5.2vw,70px)] leading-[1.03] tracking-[-0.03em]">
-          Kurz na hrnčířském kruhu
+          {page.heading}
         </h1>
         <p class="mt-6 max-w-[54ch] text-lg text-muted">
-          Připravila jsem pro vás kurzy na hrnčířském kruhu s doplňkem modelování nebo dotvoření předem vytočeného korpusu. Můžete vytvořit téměř cokoli…
+          {page.lead}
         </p>
 
         <div class="mt-8 grid gap-4 sm:grid-cols-2">
           <div class="rounded-2xl border border-line bg-surface p-6">
             <div class="text-xs uppercase tracking-[0.14em] text-muted">Individuální kurz</div>
-            <div class="mt-2 font-display text-3xl">1,5 hodiny</div>
-            <div class="mt-1 text-muted">900 Kč s materiálem a výpalem</div>
+            <div class="mt-2 font-display text-3xl">{page.priceTitle}</div>
+            <div class="mt-1 text-muted">{page.priceNote}</div>
           </div>
           <div class="rounded-2xl border border-line bg-surface p-6">
             <div class="text-xs uppercase tracking-[0.14em] text-muted">Maximálně</div>
-            <div class="mt-2 font-display text-3xl">3 osoby</div>
-            <div class="mt-1 text-muted">v jedné skupině</div>
+            <div class="mt-2 font-display text-3xl">{page.maxTitle}</div>
+            <div class="mt-1 text-muted">{page.maxNote}</div>
           </div>
         </div>
 
         <div class="prose-legal mt-8">
-          <p>
-            Kurzy doporučuji s návazností dalších domluvených hodin cca po dvou týdnech, z důvodu dekorování.
-          </p>
-          <p>
-            Společně s rezervací mi nezapomeňte sdělit počet osob. Rezervaci vám potvrdíme e-mailem.
-          </p>
+          <Content />
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
@@ -46,8 +47,8 @@ export const prerender = true;
       </div>
 
       <aside class="rounded-[28px] border border-line bg-surface p-7 md:p-9">
-        <h2 class="font-display text-3xl leading-tight">Aktuální termíny</h2>
-        <p class="mt-4 text-muted">Momentálně nenabízím žádné volné termíny. Napište mi ale klidně — domluvíme se na novém termínu.</p>
+        <h2 class="font-display text-3xl leading-tight">{page.asideTitle}</h2>
+        <p class="mt-4 text-muted">{page.asideText}</p>
         <div class="mt-6 border-t border-line pt-6">
           <h3 class="font-display text-2xl">Kurz probíhá</h3>
           <ul class="mt-3 space-y-2 text-muted">
