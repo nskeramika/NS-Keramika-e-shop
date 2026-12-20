@@ -10,10 +10,19 @@ export const GET: APIRoute = async ({ locals }) => {
       getEnv(locals, 'ORDER_EMAIL') &&
       getEnv(locals, 'STRIPE_WEBHOOK_SECRET'),
   );
-  return new Response(JSON.stringify({ packetaApiKey, emailConfigured }), {
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
+  return new Response(
+    JSON.stringify({
+      packetaApiKey,
+      emailConfigured,
+      hasResendKey: Boolean(getEnv(locals, 'RESEND_API_KEY')),
+      hasOrderEmail: Boolean(getEnv(locals, 'ORDER_EMAIL')),
+      hasWebhookSecret: Boolean(getEnv(locals, 'STRIPE_WEBHOOK_SECRET')),
+    }),
+    {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+      },
     },
-  });
+  );
 };
