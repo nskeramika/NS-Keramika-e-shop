@@ -114,6 +114,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   params.set('mode', 'payment');
   params.set('locale', 'cs');
+  // Ceny jsou v Kč; nechceme automatickou konverzi do jiné měny.
+  params.set('adaptive_pricing[enabled]', 'false');
   params.set('success_url', `${origin}/objednavka/dekujeme?session_id={CHECKOUT_SESSION_ID}`);
   params.set('cancel_url', `${origin}/objednavka/zruseno`);
   params.set('phone_number_collection[enabled]', shippingId === 'address' ? 'true' : 'false');
