@@ -12,6 +12,7 @@ const products = defineCollection({
       status: z.enum(['in_stock', 'made_to_order', 'sold_out']).default('in_stock'),
       stock: z.number().int().min(0).default(0),
       image: image(),
+      gallery: z.array(image()).optional(),
       imageAlt: z.string().optional(),
       featured: z.boolean().default(false),
       order: z.number().default(100),

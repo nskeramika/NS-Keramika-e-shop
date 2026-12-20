@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
@@ -36,6 +36,26 @@ const soldOut = p.status === 'sold_out';
 const all = await getCollection('products', ({ data }) => data.published);
 const related = sortProducts(all.filter((item) => item.id !== product.id)).slice(0, 3);
 const hasBody = Boolean(product.body?.trim());
+
+const gallerySources = [p.image, ...(p.gallery ?? [])];
+const gallery = await Promise.all(
+  gallerySources.map(async (source, index) => {
+    const large = await getImage({ src: source, width: 900, format: 'webp', quality: 86 });
+    const thumb = await getImage({
+      src: source,
+      width: 160,
+      height: 160,
+      fit: 'cover',
+      format: 'webp',
+      quality: 70,
+    });
+    return {
+      src: large.src,
+      thumbSrc: thumb.src,
+      alt: index === 0 ? (p.imageAlt ?? p.title) : `${p.title} – fotka ${index + 1}`,
+    };
+  }),
+);
 ---
 
 <BaseLayout title={p.title} description={p.description}>
@@ -50,17 +70,38 @@ const hasBody = Boolean(product.body?.trim());
       </nav>
 
       <div class="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-        <div class="relative overflow-hidden rounded-[28px] border border-line bg-sand">
-          <span class={badgeClass(product)}>{badgeText(product)}</span>
-          <Image
-            src={p.image}
-            alt={p.imageAlt ?? p.title}
-            width={900}
-            format="webp"
-            quality={86}
-            class="aspect-[4/4.2] w-full object-cover"
-            loading="eager"
-          />
+        <div>
+          <div class="relative overflow-hidden rounded-[28px] border border-line bg-sand">
+            <span class={badgeClass(product)}>{badgeText(product)}</span>
+            <img
+              data-gallery-main
+              src={gallery[0].src}
+              alt={gallery[0].alt}
+              class="aspect-[4/4.2] w-full object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          {gallery.length > 1 && (
+            <div class="mt-4 grid grid-cols-5 gap-3">
+              {gallery.map((photo, index) => (
+                <button
+                  type="button"
+                  class:list={[
+                    'overflow-hidden rounded-xl border border-line bg-sand transition',
+                    index === 0 ? 'ring-2 ring-clay' : 'hover:border-ink',
+                  ]}
+                  data-gallery-thumb
+                  data-src={photo.src}
+                  data-alt={photo.alt}
+                  aria-label={`Zobrazit fotku ${index + 1}`}
+                >
+                  <img src={photo.thumbSrc} alt="" class="aspect-square w-full object-cover" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div class="flex flex-col lg:py-4">
@@ -154,3 +195,20 @@ const hasBody = Boolean(product.body?.trim());
     </section>
   )}
 </BaseLayout>
+
+<script>
+  const mainImage = document.querySelector<HTMLImageElement>('[data-gallery-main]');
+  const thumbs = document.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]');
+
+  if (mainImage && thumbs.length > 1) {
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        const nextSrc = thumb.dataset.src;
+        if (nextSrc) mainImage.src = nextSrc;
+        if (thumb.dataset.alt) mainImage.alt = thumb.dataset.alt;
+        thumbs.forEach((item) => item.classList.remove('ring-2', 'ring-clay'));
+        thumb.classList.add('ring-2', 'ring-clay');
+      });
+    });
+  }
+</script>

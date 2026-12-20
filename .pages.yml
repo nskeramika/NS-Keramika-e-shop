@@ -64,6 +64,14 @@ content:
         label: Fotka
         type: image
         required: true
+      - name: gallery
+        label: Další fotky
+        type: image
+        description: Nepovinné. Hlavní fotka je nahoře; sem můžeš přidat až 8 dalších fotek.
+        options:
+          media: products
+          multiple:
+            max: 8
       - name: imageAlt
         label: Popis fotky
         type: string
