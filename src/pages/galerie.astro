@@ -1,0 +1,135 @@
+---
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPageVisible } from '../lib/page-visibility';
+
+export const prerender = true;
+
+const entry = await getEntry('pages', 'galerie');
+if (!entry) throw new Error('Chybí obsah stránky Galerie.');
+const page = entry.data;
+const visible = await isPageVisible('galerie');
+
+const sourcePhotos = page.photos ?? [];
+const photos = await Promise.all(
+  sourcePhotos.map(async (photo, index) => {
+    const large = await getImage({ src: photo.image, width: 1200, format: 'webp', quality: 84 });
+    const thumb = await getImage({ src: photo.image, width: 640, format: 'webp', quality: 78 });
+    return {
+      src: large.src,
+      thumbSrc: thumb.src,
+      alt: photo.alt || photo.caption || `Fotka z dílny NS keramika ${index + 1}`,
+      caption: photo.caption ?? '',
+    };
+  }),
+);
+---
+
+<BaseLayout
+  title={page.title}
+  description="Galerie z dílny NS keramika — keramika, která neprošla do e-shopu, zakázkové kousky a ukázky z tvorby."
+  noindex={!visible}
+>
+  {!visible ? (
+    <section class="pb-20 pt-20 md:pt-24">
+      <div class="wrap max-w-2xl text-center">
+        <span class="eyebrow justify-center">Dočasně skryto</span>
+        <h1 class="text-[clamp(34px,4vw,54px)] leading-[1.05] tracking-[-0.03em]">Tato stránka teď není dostupná</h1>
+        <p class="mx-auto mt-5 max-w-[46ch] text-muted">Galerie je momentálně skrytá. Ozvěte se mi prosím e-mailem nebo telefonicky.</p>
+        <a class="btn btn-primary mt-8" href="/">Zpět na úvod</a>
+      </div>
+    </section>
+  ) : (
+    <section class="pb-20 pt-14 md:pt-16">
+      <div class="wrap">
+        <span class="eyebrow">Galerie</span>
+        <h1 class="max-w-[16ch] text-[clamp(42px,5.2vw,70px)] leading-[1.03] tracking-[-0.03em]">{page.heading}</h1>
+        {page.lead && <p class="mt-5 max-w-[54ch] text-lg text-muted">{page.lead}</p>}
+
+        {photos.length ? (
+          <div class="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {photos.map((photo, index) => (
+              <button
+                type="button"
+                class="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-[22px] border border-line bg-sand text-left"
+                data-galerie-foto
+                data-src={photo.src}
+                data-alt={photo.alt}
+                data-caption={photo.caption}
+                aria-label={`Otevřít fotku ${index + 1}${photo.caption ? ` – ${photo.caption}` : ''}`}
+              >
+                <img
+                  src={photo.thumbSrc}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                {photo.caption && (
+                  <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b2420]/80 to-transparent p-4 text-sm text-cream opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    {photo.caption}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p class="mt-10 rounded-2xl border border-line bg-surface p-8 text-muted">
+            Galerie je zatím prázdná. Fotky přibudou brzy.
+          </p>
+        )}
+      </div>
+    </section>
+  )}
+
+  <dialog
+    data-galerie-dialog
+    class="w-[min(92vw,960px)] max-w-none rounded-[24px] bg-surface p-3 text-ink shadow-2xl"
+    aria-label="Zvětšená fotka z galerie"
+  >
+    <div class="relative">
+      <img data-galerie-dialog-img src="" alt="" class="max-h-[75vh] w-full rounded-[18px] bg-sand object-contain" />
+      <p data-galerie-dialog-caption class="mt-3 px-2 pb-1 text-center text-sm text-muted"></p>
+      <button
+        type="button"
+        class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-ink/80 text-xl leading-none text-cream hover:bg-ink"
+        data-galerie-close
+        aria-label="Zavřít"
+      >
+        ×
+      </button>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<style>
+  dialog::backdrop {
+    background: rgba(43, 36, 32, 0.72);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-galerie-dialog]');
+  const dialogImage = document.querySelector<HTMLImageElement>('[data-galerie-dialog-img]');
+  const dialogCaption = document.querySelector<HTMLElement>('[data-galerie-dialog-caption]');
+
+  if (dialog && dialogImage) {
+    document.querySelectorAll<HTMLButtonElement>('[data-galerie-foto]').forEach((button) => {
+      button.addEventListener('click', () => {
+        dialogImage.src = button.dataset.src ?? '';
+        dialogImage.alt = button.dataset.alt ?? '';
+        if (dialogCaption) dialogCaption.textContent = button.dataset.caption ?? '';
+        dialog.showModal();
+      });
+    });
+
+    document.querySelector<HTMLButtonElement>('[data-galerie-close]')?.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

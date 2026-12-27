@@ -1,10 +1,15 @@
 ---
 import { site } from '../data/site';
+import { isPageVisible } from '../lib/page-visibility';
+
+const showCourses = await isPageVisible('kurzy');
+const showGallery = await isPageVisible('galerie');
 
 const links = [
   { href: '/eshop', label: 'E-shop' },
+  ...(showGallery ? [{ href: '/galerie', label: 'Galerie' }] : []),
   { href: '/o-mne', label: 'O mně' },
-  { href: '/kurzy', label: 'Kurzy' },
+  ...(showCourses ? [{ href: '/kurzy', label: 'Kurzy' }] : []),
   { href: '/kontakt', label: 'Kontakt' },
 ];
 ---

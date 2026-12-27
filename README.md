@@ -7,6 +7,8 @@ Jednoduchý, rychlý a vkusný e-shop pro ruční keramiku. Statický frontend v
 - **Frontend:** Astro 5 + Tailwind CSS 4, vlastní teplý design (krémová, hlína, olivová)
 - **Produkty:** Markdown soubory v `src/content/products/`, spravované přes Pages CMS
 - **Texty a fotky na webu:** úvodní stránka, O mně a Kurzy jsou v `src/content/pages/` a dají se upravovat ve stejném formuláři v Pages CMS
+- **Galerie:** samostatná stránka `/galerie` s fotkami, které nemusí být v e-shopu (stejný CMS, knihovna `Fotky do galerie`)
+- **Skrytí Kurzů:** v CMS přepínač „Zobrazit stránku Kurzy na webu“ (v `kurzy.md` pole `visible`) — bez mazání obsahu
 - **Fotky:** nahrané přímo z mobilu do `src/assets/products/`, při buildu se automaticky zmenší a převedou na WebP
 - **Košík:** v prohlížeči (localStorage), bez registrace zákazníka
 - **Platby:** Stripe Checkout (karta, Apple Pay/Google Pay)
@@ -45,6 +47,7 @@ src/
   components/               Header, Footer, ProductCard
   content/products/         jednotlivé produkty (Markdown)
   content/pages/            texty a fotky úvodní stránky, O mně a Kurzů
+  assets/gallery/           fotky do galerie (CMS knihovna Fotky do galerie)
   data/site.ts              kontakty, ceny dopravy, kategorie
   layouts/BaseLayout.astro  hlavní šablona, SEO, fonty
   lib/                      pomocné funkce (ceny, stav skladu, env)

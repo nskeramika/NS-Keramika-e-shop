@@ -64,6 +64,20 @@ const pages = defineCollection({
       maxNote: z.string().optional(),
       asideTitle: z.string().optional(),
       asideText: z.string().optional(),
+
+      // Galerie
+      photos: z
+        .array(
+          z.object({
+            image: image(),
+            caption: z.string().optional(),
+            alt: z.string().optional(),
+          }),
+        )
+        .optional(),
+
+      // Skrytí stránky bez smazání (výchozí je zobrazená)
+      visible: z.boolean().default(true),
     }),
 });
 

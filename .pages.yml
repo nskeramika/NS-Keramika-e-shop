@@ -15,6 +15,14 @@ media:
     extensions: [jpg, jpeg, png, webp]
     maxsize: 15MB
     rename: safe
+  - name: gallery
+    label: Fotky do galerie
+    icon: Image03
+    input: src/assets/gallery
+    output: /src/assets/gallery
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 15MB
+    rename: safe
 
 content:
   - name: products
@@ -256,3 +264,50 @@ content:
       - name: body
         label: Doplňující texty
         type: rich-text
+      - name: visible
+        label: Zobrazit stránku Kurzy na webu
+        type: boolean
+        default: true
+        description: Když vypneš, Kurzy zmizí z menu, z úvodní stránky i z webu. Obsah zůstane uložený a můžeš je kdykoli zase zapnout.
+
+  - name: galerie
+    label: Galerie
+    icon: Image03
+    type: file
+    path: src/content/pages/galerie.md
+    operations: false
+    fields:
+      - name: title
+        hidden: true
+        type: string
+      - name: heading
+        label: Nadpis stránky
+        type: string
+      - name: lead
+        label: Úvodní text
+        type: text
+      - name: photos
+        label: Fotky v galerii
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Fotka
+            type: image
+            required: true
+            options:
+              media: gallery
+          - name: caption
+            label: Popisek (nepovinný)
+            type: string
+          - name: alt
+            label: Popis fotky (pro nevidomé)
+            type: string
+      - name: visible
+        label: Zobrazit stránku Galerie na webu
+        type: boolean
+        default: true
+        description: Když vypneš, Galerie zmizí z menu i z webu. Obsah zůstane uložený.

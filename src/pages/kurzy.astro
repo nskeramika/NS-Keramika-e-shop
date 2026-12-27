@@ -9,9 +9,20 @@ const entry = await getEntry('pages', 'kurzy');
 if (!entry) throw new Error('Chybí obsah stránky Kurzy.');
 const { Content } = await render(entry);
 const page = entry.data;
+const visible = page.visible !== false;
 ---
 
-<BaseLayout title={page.title} description="Individuální kurzy na hrnčířském kruhu v dílně NS keramika.">
+<BaseLayout title={page.title} description="Individuální kurzy na hrnčířském kruhu v dílně NS keramika." noindex={!visible}>
+  {!visible ? (
+    <section class="pb-20 pt-20 md:pt-24">
+      <div class="wrap max-w-2xl text-center">
+        <span class="eyebrow justify-center">Dočasně skryto</span>
+        <h1 class="text-[clamp(34px,4vw,54px)] leading-[1.05] tracking-[-0.03em]">Kurzy jsou momentálně skryté</h1>
+        <p class="mx-auto mt-5 max-w-[46ch] text-muted">Sekce kurzů je dočasně vypnutá. Pokud máte zájem, ozvěte se mi e-mailem nebo telefonicky.</p>
+        <a class="btn btn-primary mt-8" href="/">Zpět na úvod</a>
+      </div>
+    </section>
+  ) : (
   <section class="pb-16 pt-14 md:pt-16">
     <div class="wrap grid gap-12 lg:grid-cols-[1fr_.9fr] lg:gap-16">
       <div>
@@ -68,4 +79,5 @@ const page = entry.data;
       </aside>
     </div>
   </section>
+  )}
 </BaseLayout>

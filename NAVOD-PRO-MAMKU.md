@@ -5,7 +5,7 @@
 1. Otevři **app.pagescms.org**.
 2. Přihlas se e-mailem, na který jsi dostala pozvánku (musí to být stejný e-mail).
 3. Otevři projekt **ns-keramika**.
-4. Vlevo uvidíš **Keramika (produkty)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Fotky produktů** a **Fotky na web**.
+4. Vlevo uvidíš **Keramika (produkty)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Galerie**, **Fotky produktů**, **Fotky na web** a **Fotky do galerie**.
 
 ## 2. Přidat nový výrobek
 
@@ -39,7 +39,27 @@
 
 Produktové fotky patří do knihovny **Fotky produktů**, fotky na úvodní stránce a v sekci O mně do **Fotky na web**. Obchodní podmínky a ochranu osobních údajů zatím nech na [jméno].
 
-## 5. Když přijde objednávka
+## 5. Galerie
+
+1. Vlevo klikni na **Galerie**.
+2. V seznamu **Fotky v galerii** klikni na přidání další položky („Add“ / „+“).
+3. Vyber fotku z knihovny **Fotky do galerie** (nebo ji hned nahraj z mobilu).
+4. Vyplň **Popisek** (nepovinný) a **Popis fotky** (pro nevidomé).
+5. Klikni na **Save**. Po 1–2 minutách se fotka objeví na stránce **Galerie**.
+
+Do galerie můžeš dávat i kousky, které nejsou v e-shopu. Pořadí fotek měníš jejich přesunem v seznamu.
+
+## 6. Skrytí stránky Kurzy
+
+Kdybys kurzy chtěla dočasně vypnout:
+
+1. Vlevo klikni na **Kurzy**.
+2. Vypni pole **Zobrazit stránku Kurzy na webu**.
+3. Klikni na **Save**.
+
+Stránka zmizí z menu i z úvodní stránky a na webu bude jen hláška, že je skrytá. Obsah ani fotky se nemažou—kdykoli pole zase zapneš a stránka se vrátí.
+
+## 7. Když přijde objednávka
 
 1. Dorazí ti e-mail s předmětem **„Nová objednávka #… – NS keramika“**.
    (Když e-mail nedorazí, podívej se do **Stripe Dashboard → Payments**.)
@@ -51,14 +71,14 @@ Produktové fotky patří do knihovny **Fotky produktů**, fotky na úvodní str
 4. Po odeslání sniž počet kusů v produktu (nebo nastav **Vyprodáno**).
 5. Obsahuje-li objednávka kus **„Na objednávku“**, vyrob ho a odešli, až bude hotový (obvykle do 3 týdnů).
 
-## 6. Jak fotit
+## 8. Jak fotit
 
 - Nejlépe ve dne u okna, bez blesku.
 - Jeden výrobek na fotce, klidné a jednobarevné pozadí.
 - Fotku můžeš nahrát přímo z mobilu, nemusíš ji nijak zmenšovat ani upravovat.
 - Fotky z iPhonu: pokud by se fotka nešla nahrát (formát HEIC), pošli si ji přes Zprávy nebo ji ulož jako JPEG.
 
-## 7. Když se něco pokazí
+## 9. Když se něco pokazí
 
 - Zkus kliknout na **Save** znovu. Rozepsané změny se uchovají v prohlížeči jako koncept.
 - Když se web neaktualizuje nebo se objeví chyba, napiš [jméno] na [e-mail] nebo zavolej [telefon].
