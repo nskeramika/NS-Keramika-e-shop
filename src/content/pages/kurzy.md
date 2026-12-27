@@ -11,9 +11,7 @@ priceNote: 900 Kč s materiálem a výpalem
 maxTitle: 3 osoby
 maxNote: v jedné skupině
 asideTitle: Aktuální termíny
-asideText: >-
-  Momentálně nenabízím žádné volné termíny. Napište mi ale klidně — domluvíme se
-  na novém termínu.
+asideText: "Momentálně nenabízím žádné volné termíny. "
 ---
 Kurzy doporučuji s návazností dalších domluvených hodin cca po dvou týdnech, z důvodu dekorování.
 
