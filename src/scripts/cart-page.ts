@@ -55,7 +55,7 @@ let packetaKey = '';
 
 function getSelectedShipping(): { id: string; price: number; label: string } {
   const checked = document.querySelector<HTMLInputElement>('input[name="shipping"]:checked');
-  if (!checked) return { id: 'pickup', price: 79, label: 'Zásilkovna – výdejní místo' };
+  if (!checked) return { id: 'pickup', price: 100, label: 'Zásilkovna – výdejní místo' };
   return {
     id: checked.value,
     price: Number(checked.dataset.shippingPrice ?? '0'),

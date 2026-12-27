@@ -64,7 +64,8 @@ public/                     favicon, robots.txt, návod pro mamku
 ## Co doplnit před spuštěním
 
 1. **Údaje pro obchodní podmínky** — v `src/data/site.ts` doplň `ico` (a případně `dic`). Bez IČO nejsou podmínky kompletní.
-2. **Ceny dopravy** — v `src/data/site.ts` zkontroluj `SHIPPING` (teď Zásilkovna 79 Kč, adresa 99 Kč).
+2. **Ceny dopravy a balného** — upravují se v Pages CMS na stránce **Doprava a balné** (výchozí hodnoty jsou v `src/data/site.ts`: výdejní místo 100 Kč, adresa 140 Kč).
+- **Kategorie e-shopu (sekce)** — spravují se v Pages CMS v kolekci **Kategorie e-shopu (sekce)** (`src/content/kategorie/*.md`); produkt se na ně odkazuje výběrem kategorie.
 3. **Fotky** — ukázkové fotky jsou dočasně z původního webu. Nahraď je vlastními (přes Pages CMS nebo ručně).
 4. **Ukázkové produkty** — klidně je smaž nebo uprav v Pages CMS.
 

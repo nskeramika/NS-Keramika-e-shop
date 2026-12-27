@@ -3,16 +3,17 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { sortProducts } from '../lib/products';
-import { CATEGORIES } from '../data/site';
 
 export const prerender = true;
 
 const all = await getCollection('products', ({ data }) => data.published);
 const products = sortProducts(all);
 
-const categories = CATEGORIES.filter((category) =>
-  products.some((product) => product.data.category === category.value),
-);
+const allCategories = await getCollection('categories', ({ data }) => data.visible);
+const categories = allCategories
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
+  .filter((category) => products.some((product) => product.data.category === category.id))
+  .map((category) => ({ value: category.id, label: category.data.title }));
 
 ---
 

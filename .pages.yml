@@ -25,6 +25,29 @@ media:
     rename: safe
 
 content:
+  - name: kategorie
+    label: Kategorie e-shopu (sekce)
+    icon: Folder01
+    type: collection
+    path: src/content/kategorie
+    filename: '{slug}.md'
+    view:
+      fields: [title, order, visible]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Název sekce
+        type: string
+        required: true
+      - name: order
+        label: Pořadí (menší číslo = dřív)
+        type: number
+        default: 100
+      - name: visible
+        label: Zobrazit v e-shopu
+        type: boolean
+        default: true
+
   - name: products
     label: Keramika (produkty)
     icon: ShoppingBag01
@@ -85,15 +108,13 @@ content:
         type: string
         description: Krátký popis toho, co je na fotce (např. „Hnědá glazovaná mísa“).
       - name: category
-        label: Kategorie
-        type: select
-        default: ostatni
+        label: Kategorie (sekce)
+        type: reference
         options:
-          values:
-            - { value: misy, label: Mísy a servírování }
-            - { value: hrnky, label: Hrnky a džbány }
-            - { value: dekorace, label: Dekorace a svícny }
-            - { value: ostatni, label: Ostatní }
+          collection: kategorie
+          value: '{basename}'
+          label: '{title}'
+          search: title
       - name: featured
         label: Zobrazit na úvodní stránce
         type: boolean
@@ -311,3 +332,38 @@ content:
         type: boolean
         default: true
         description: Když vypneš, Galerie zmizí z menu i z webu. Obsah zůstane uložený.
+
+  - name: doprava
+    label: Doprava a balné
+    icon: DeliveryTruck01
+    type: file
+    path: src/content/pages/doprava.md
+    operations: false
+    fields:
+      - name: title
+        hidden: true
+        type: string
+      - name: pickupLabel
+        label: Výdejní místo – název v košíku
+        type: string
+      - name: pickupNote
+        label: Výdejní místo – popisek
+        type: text
+      - name: pickupPrice
+        label: Cena – výdejní místo (Kč)
+        type: number
+        options:
+          min: 0
+          step: 1
+      - name: addressLabel
+        label: Doručení na adresu – název v košíku
+        type: string
+      - name: addressNote
+        label: Doručení na adresu – popisek
+        type: text
+      - name: addressPrice
+        label: Cena – doručení na adresu (Kč)
+        type: number
+        options:
+          min: 0
+          step: 1

@@ -5,7 +5,7 @@
 1. Otevři **app.pagescms.org**.
 2. Přihlas se e-mailem, na který jsi dostala pozvánku (musí to být stejný e-mail).
 3. Otevři projekt **ns-keramika**.
-4. Vlevo uvidíš **Keramika (produkty)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Galerie**, **Fotky produktů**, **Fotky na web** a **Fotky do galerie**.
+4. Vlevo uvidíš **Keramika (produkty)**, **Kategorie e-shopu (sekce)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Galerie**, **Doprava a balné**, **Fotky produktů**, **Fotky na web** a **Fotky do galerie**.
 
 ## 2. Přidat nový výrobek
 
@@ -18,7 +18,7 @@
    - **Počet kusů skladem** – kolik kusů máš opravdu na dílně. U „Na objednávku“ můžeš nechat 0.
    - **Fotka** – klikni na **Upload** / **Vybrat**, vyber fotku z telefonu. Max. velikost 15 MB; web si fotku sám zmenší.
    - **Popis fotky** – krátce, co je na fotce (např. „Hnědá glazovaná mísa“).
-   - **Kategorie** – vyber, kam výrobek patří.
+   - **Kategorie (sekce)** – vyber, kam výrobek patří (sekce přidáváš v položce **Kategorie e-shopu (sekce)**).
    - **Zobrazit na úvodní stránce** – zapni, pokud má být kousek na hlavní stránce.
    - **Pořadí** – menší číslo znamená, že se ukáže dřív.
    - **Zveřejněno** – nech zapnuto.
@@ -82,3 +82,16 @@ Stránka zmizí z menu i z úvodní stránky a na webu bude jen hláška, že je
 
 - Zkus kliknout na **Save** znovu. Rozepsané změny se uchovají v prohlížeči jako koncept.
 - Když se web neaktualizuje nebo se objeví chyba, napiš [jméno] na [e-mail] nebo zavolej [telefon].
+
+## 10. Kategorie (sekce) e-shopu
+
+1. Vlevo klikni na **Kategorie e-shopu (sekce)** → **New entry**.
+2. Vyplň **Název sekce** (např. „Vázy a mísy“), **Pořadí** (menší číslo = dřív) a klikni na **Save**.
+3. Novou sekci pak můžeš rovnou vybrat u produktu v poli **Kategorie (sekce)**.
+4. Když chceš sekci dočasně skrýt, vypni u ní **Zobrazit v e-shopu**.
+
+## 11. Cena dopravy a balného
+
+1. Vlevo klikni na **Doprava a balné**.
+2. Přepiš **Cenu – výdejní místo (Kč)** nebo **Cenu – doručení na adresu (Kč)**.
+3. Klikni na **Save**. Změna se propíše do košíku, dokladů i na stránku Doprava a platba.

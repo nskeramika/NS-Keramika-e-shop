@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, SHIPPING } from '../data/site';
+import { site } from '../data/site';
+import { getShippingOptions } from '../lib/shipping';
 
 export const prerender = true;
+
+const shippingOptions = await getShippingOptions();
 ---
 
 <BaseLayout title="Doprava a platba" description="Možnosti dopravy a platby v e-shopu NS keramika.">
@@ -15,7 +18,7 @@ export const prerender = true;
         <h2>Doprava</h2>
         <p>Objednávky posílám prostřednictvím Zásilkovny po celé České republice. Při objednávce si vyberete:</p>
         <ul>
-          {SHIPPING.map((option) => (
+          {shippingOptions.map((option) => (
             <li><strong>{option.label}</strong> — {option.price} Kč. {option.note}</li>
           ))}
           <li><strong>Osobní odběr</strong> ve {site.address.city} po předchozí domluvě — zdarma.</li>

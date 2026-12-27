@@ -8,7 +8,7 @@ const products = defineCollection({
       title: z.string().min(1),
       price: z.number().int().nonnegative(),
       description: z.string().min(1),
-      category: z.enum(['misy', 'hrnky', 'dekorace', 'ostatni']).default('ostatni'),
+      category: z.string().default('ostatni'),
       status: z.enum(['in_stock', 'made_to_order', 'sold_out']).default('in_stock'),
       stock: z.number().int().min(0).default(0),
       image: image(),
@@ -18,6 +18,15 @@ const products = defineCollection({
       order: z.number().default(100),
       published: z.boolean().default(true),
     }),
+});
+
+const categories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/kategorie' }),
+  schema: z.object({
+    title: z.string().min(1),
+    order: z.number().default(100),
+    visible: z.boolean().default(true),
+  }),
 });
 
 const pages = defineCollection({
@@ -65,6 +74,14 @@ const pages = defineCollection({
       asideTitle: z.string().optional(),
       asideText: z.string().optional(),
 
+      // Doprava a balné
+      pickupLabel: z.string().optional(),
+      pickupNote: z.string().optional(),
+      pickupPrice: z.number().nonnegative().optional(),
+      addressLabel: z.string().optional(),
+      addressNote: z.string().optional(),
+      addressPrice: z.number().nonnegative().optional(),
+
       // Galerie
       photos: z
         .array(
@@ -81,4 +98,4 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { products, pages };
+export const collections = { products, categories, pages };

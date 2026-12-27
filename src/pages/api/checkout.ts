@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SHIPPING, type ShippingId } from '../../data/site';
+import type { ShippingId } from '../../lib/shipping';
+import { getShippingOptions } from '../../lib/shipping';
 import { getEnv } from '../../lib/runtime-env';
 
 export const prerender = false;
@@ -54,7 +55,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (rawItems.length > 30) return json({ error: 'Příliš mnoho položek v objednávce.' }, 400);
 
   const shippingId: ShippingId = body.shipping === 'address' ? 'address' : 'pickup';
-  const shipping = SHIPPING.find((option) => option.id === shippingId);
+  const shippingOptions = await getShippingOptions();
+  const shipping = shippingOptions.find((option) => option.id === shippingId);
   if (!shipping) return json({ error: 'Neplatný způsob dopravy.' }, 400);
 
   const products = await getCollection('products', ({ data }) => data.published);

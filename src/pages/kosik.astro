@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SHIPPING } from '../data/site';
+import { getShippingOptions } from '../lib/shipping';
 
 export const prerender = true;
 
-const shippingOptions = SHIPPING;
+const shippingOptions = await getShippingOptions();
 ---
 
 <BaseLayout title="Košík" description="Váš košík – NS keramika." noindex>

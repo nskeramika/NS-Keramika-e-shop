@@ -24,24 +24,17 @@ export const SHIPPING = [
     id: 'pickup',
     label: 'Zásilkovna – výdejní místo',
     note: 'Vyberete si nejbližší výdejní místo nebo Z-BOX.',
-    price: 79,
+    price: 100,
   },
   {
     id: 'address',
     label: 'Doručení na adresu',
     note: 'Zásilkovna doručí balík přímo na vaši adresu.',
-    price: 99,
+    price: 140,
   },
 ] as const;
 
 export type ShippingId = (typeof SHIPPING)[number]['id'];
-
-export const CATEGORIES = [
-  { value: 'misy', label: 'Mísy a servírování' },
-  { value: 'hrnky', label: 'Hrnky a džbány' },
-  { value: 'dekorace', label: 'Dekorace a svícny' },
-  { value: 'ostatni', label: 'Ostatní' },
-] as const;
 
 export const STATUS_LABELS: Record<string, string> = {
   in_stock: 'Skladem',

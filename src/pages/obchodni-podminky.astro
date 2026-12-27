@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, SHIPPING } from '../data/site';
+import { site } from '../data/site';
+import { getShippingOptions } from '../lib/shipping';
 
 export const prerender = true;
 
-const pickup = SHIPPING.find((s) => s.id === 'pickup')!;
-const address = SHIPPING.find((s) => s.id === 'address')!;
+const shippingOptions = await getShippingOptions();
+const pickup = shippingOptions.find((s) => s.id === 'pickup')!;
+const address = shippingOptions.find((s) => s.id === 'address')!;
 ---
 
 <BaseLayout title="Obchodní podmínky" description="Obchodní podmínky e-shopu NS keramika.">
