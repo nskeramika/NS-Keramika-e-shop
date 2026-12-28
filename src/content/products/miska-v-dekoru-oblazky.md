@@ -1,6 +1,6 @@
 ---
 title: Mísa vhodná i jako pítko pro ptáky
-price: 1200
+price: 900
 description: |
   Pítko pro ptáky, mísa průměr 32-34 cm
   barvy i dekor se mohou lišit. Vše je originál
