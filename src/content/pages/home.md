@@ -8,8 +8,7 @@ heroLead: >-
   hrnek, mísa i svícen je originál, který u vás doma zůstane navždy.
 heroImage: /src/assets/site/hero.jpg
 heroImageAlt: Dvě ručně točené keramické mísy s barevnou glazurou na zahradě
-heroNoteTitle: Každý kus je originál
-heroNoteText: barva i tvar se mohou mírně lišit
+heroNoteTitle: Každý kus je originál barva i tvar se mohou mírně lišit
 productsTitle: Čerstvě z pece
 productsText: >-
   Malá várka kusů, které právě vyšly z pece. Co vidíte, to je skutečně k
