@@ -6,6 +6,7 @@ description: |
 status: in_stock
 stock: 1
 image: /src/assets/products/img-5532-1.png
+category: dekorace
 featured: false
 order: 100
 published: true
