@@ -1,5 +1,5 @@
 ---
-title: "Stínidlo na svíčku či světelný řetěz "
+title: "Stínidlo na svíčku "
 price: 1200
 description: |
   stínidlo průměr 20 cm výška cca 27 cm
