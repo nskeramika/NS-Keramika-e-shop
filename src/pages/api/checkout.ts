@@ -3,13 +3,9 @@ import { getCollection } from 'astro:content';
 import type { ShippingId } from '../../lib/shipping';
 import { getShippingOptions } from '../../lib/shipping';
 import { getEnv } from '../../lib/runtime-env';
+import { resolveOrderItems } from '../../lib/order-items';
 
 export const prerender = false;
-
-interface CheckoutItemInput {
-  slug?: unknown;
-  qty?: unknown;
-}
 
 interface CheckoutBody {
   items?: unknown;
@@ -50,7 +46,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Neplatný požadavek.' }, 400);
   }
 
-  const rawItems = Array.isArray(body.items) ? (body.items as CheckoutItemInput[]) : [];
+  const rawItems: unknown[] = Array.isArray(body.items) ? body.items : [];
   if (!rawItems.length) return json({ error: 'Košík je prázdný.' }, 400);
   if (rawItems.length > 30) return json({ error: 'Příliš mnoho položek v objednávce.' }, 400);
 
@@ -60,44 +56,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (!shipping) return json({ error: 'Neplatný způsob dopravy.' }, 400);
 
   const products = await getCollection('products', ({ data }) => data.published);
-  const productMap = new Map(products.map((product) => [product.id, product]));
-
-  const validatedItems: Array<{ slug: string; title: string; price: number; qty: number }> = [];
-  const summaryLines: string[] = [];
-
-  for (const raw of rawItems) {
-    const slug = sanitizeText(raw.slug, 120);
-    const qtyNumber = Number(raw.qty);
-    if (!slug || !Number.isInteger(qtyNumber) || qtyNumber < 1 || qtyNumber > 20) {
-      return json({ error: 'Neplatné množství v košíku.' }, 400);
-    }
-
-    const product = productMap.get(slug);
-    if (!product) {
-      return json({ error: 'Některá položka už není v nabídce. Obnovte prosím stránku košíku.' }, 400);
-    }
-    if (product.data.status === 'sold_out') {
-      return json({ error: `Položka „${product.data.title}“ je vyprodaná.` }, 400);
-    }
-    if (
-      product.data.status === 'in_stock' &&
-      product.data.stock > 0 &&
-      qtyNumber > product.data.stock
-    ) {
-      return json(
-        { error: `U položky „${product.data.title}“ je skladem jen ${product.data.stock} ks.` },
-        400,
-      );
-    }
-
-    validatedItems.push({
-      slug: product.id,
-      title: product.data.title,
-      price: product.data.price,
-      qty: qtyNumber,
-    });
-    summaryLines.push(`${product.data.title} × ${qtyNumber}`);
-  }
+  const resolved = resolveOrderItems(products, rawItems);
+  if (!resolved.ok) return json({ error: resolved.error }, 400);
+  const validatedItems = resolved.items;
+  const summaryLines = validatedItems.map((item) => `${item.title} × ${item.qty}`);
 
   const pickupName = sanitizeText((body.pickupPoint as { name?: unknown } | undefined)?.name, 180);
   const pickupAddress = sanitizeText((body.pickupPoint as { address?: unknown } | undefined)?.address, 220);

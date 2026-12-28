@@ -4,9 +4,11 @@ import { isPageVisible } from '../lib/page-visibility';
 
 const showCourses = await isPageVisible('kurzy');
 const showGallery = await isPageVisible('galerie');
+const showNews = await isPageVisible('akce-a-novinky');
 
 const links = [
   { href: '/eshop', label: 'E-shop' },
+  ...(showNews ? [{ href: '/akce-a-novinky', label: 'Akce a novinky' }] : []),
   ...(showGallery ? [{ href: '/galerie', label: 'Galerie' }] : []),
   { href: '/o-mne', label: 'O mně' },
   ...(showCourses ? [{ href: '/kurzy', label: 'Kurzy' }] : []),

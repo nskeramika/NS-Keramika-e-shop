@@ -5,6 +5,7 @@ import { isPageVisible } from '../lib/page-visibility';
 const year = new Date().getFullYear();
 const showCourses = await isPageVisible('kurzy');
 const showGallery = await isPageVisible('galerie');
+const showNews = await isPageVisible('akce-a-novinky');
 ---
 
 <footer id="kontakt" class="pb-9 pt-16">
@@ -31,6 +32,7 @@ const showGallery = await isPageVisible('galerie');
         <p class="mb-1.5 text-[15px] text-muted"><a href="/obchodni-podminky" class="hover:text-clay">Obchodní podmínky</a></p>
         <p class="mb-1.5 text-[15px] text-muted"><a href="/ochrana-osobnich-udaju" class="hover:text-clay">Ochrana osobních údajů</a></p>
         <p class="mb-1.5 text-[15px] text-muted"><a href="/doprava-a-platba" class="hover:text-clay">Doprava a platba</a></p>
+        {showNews && <p class="mb-1.5 text-[15px] text-muted"><a href="/akce-a-novinky" class="hover:text-clay">Akce a novinky</a></p>}
         {showGallery && <p class="mb-1.5 text-[15px] text-muted"><a href="/galerie" class="hover:text-clay">Galerie</a></p>}
         {showCourses && <p class="text-[15px] text-muted"><a href="/kurzy" class="hover:text-clay">Kurzy</a></p>}
       </div>

@@ -39,6 +39,7 @@ document.addEventListener('click', (event) => {
     const slug = data.slug;
     const title = data.title;
     const price = Number(data.price);
+    const variant = data.variant?.trim() || undefined;
     const image = data.image ?? '';
     const alt = data.alt ?? title ?? '';
     const max = Number(data.max ?? '0');
@@ -47,8 +48,9 @@ document.addEventListener('click', (event) => {
     const qtyInput = document.querySelector<HTMLInputElement>('[data-qty-input]');
     const qty = Math.max(1, Math.floor(Number(qtyInput?.value ?? '1') || 1));
 
-    const finalQty = addItem({ slug, title, price, image, alt, max }, qty, showToast);
-    showToast(`Přidáno do košíku: ${title} (${finalQty} ks)`);
+    const finalQty = addItem({ slug, variant, title, price, image, alt, max }, qty, showToast);
+    const label = variant ? `${title} – ${variant}` : title;
+    showToast(`Přidáno do košíku: ${label} (${finalQty} ks)`);
     addButton.classList.add('is-added');
     window.setTimeout(() => addButton.classList.remove('is-added'), 900);
     return;
@@ -60,7 +62,9 @@ document.addEventListener('click', (event) => {
     if (!input) return;
     const step = Number(qtyButton.dataset.qtyStep ?? '1');
     const current = Math.max(1, Math.floor(Number(input.value) || 1));
-    input.value = String(Math.max(1, current + step));
+    const max = Number(input.max || '0');
+    const next = Math.max(1, current + step);
+    input.value = String(max > 0 ? Math.min(next, max) : next);
     return;
   }
 });
@@ -68,8 +72,9 @@ document.addEventListener('click', (event) => {
 document.addEventListener('change', (event) => {
   const input = event.target;
   if (input instanceof HTMLInputElement && input.matches('[data-qty-input]')) {
+    const max = Number(input.max || '0');
     const value = Math.max(1, Math.floor(Number(input.value) || 1));
-    input.value = String(value);
+    input.value = String(max > 0 ? Math.min(value, max) : value);
   }
 });
 

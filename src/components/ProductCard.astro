@@ -1,7 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import type { Product } from '../lib/products';
-import { badgeClass, badgeText, formatPrice, maxForCart } from '../lib/products';
+import {
+  badgeClass,
+  badgeText,
+  displayPrice,
+  hasVariants,
+  isProductAvailable,
+  maxForCart,
+} from '../lib/products';
 
 interface Props {
   product: Product;
@@ -32,13 +39,21 @@ const href = `/produkt/${product.id}`;
     </h3>
     <p class="mt-1 text-sm text-muted">{p.description}</p>
     <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-      <span class="text-lg font-semibold">{formatPrice(p.price)}</span>
-      {p.status === 'sold_out' ? (
+      <span class="text-lg font-semibold">{displayPrice(product)}</span>
+      {!isProductAvailable(product) ? (
         <a
           href={`mailto:info@nskeramika.cz?subject=${encodeURIComponent(`Zájem o ${p.title}`)}`}
           class="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:bg-ink hover:text-cream"
         >
           Mám zájem
+        </a>
+      ) : hasVariants(product) ? (
+        <a
+          href={href}
+          class="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-ink hover:bg-ink hover:text-cream"
+          aria-label={`Vybrat variantu – ${p.title}`}
+        >
+          Vybrat variantu
         </a>
       ) : (
         <button
@@ -47,7 +62,7 @@ const href = `/produkt/${product.id}`;
           data-add-to-cart
           data-slug={product.id}
           data-title={p.title}
-          data-price={p.price}
+          data-price={p.price ?? 0}
           data-image={p.image.src}
           data-alt={p.imageAlt ?? p.title}
           data-max={maxForCart(product)}

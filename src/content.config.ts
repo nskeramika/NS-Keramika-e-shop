@@ -4,20 +4,43 @@ import { glob } from 'astro/loaders';
 const products = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string().min(1),
-      price: z.number().int().nonnegative(),
-      description: z.string().min(1),
-      category: z.string().default('ostatni'),
-      status: z.enum(['in_stock', 'made_to_order', 'sold_out']).default('in_stock'),
-      stock: z.number().int().min(0).default(0),
-      image: image(),
-      gallery: z.array(image()).optional(),
-      imageAlt: z.string().optional(),
-      featured: z.boolean().default(false),
-      order: z.number().default(100),
-      published: z.boolean().default(true),
-    }),
+    z
+      .object({
+        title: z.string().min(1),
+        // Cena se u produktu s variantami bere z variant; bez variant je povinná.
+        price: z.number().int().nonnegative().optional(),
+        description: z.string().min(1),
+        category: z.string().default('ostatni'),
+        status: z.enum(['in_stock', 'made_to_order', 'sold_out']).default('in_stock'),
+        stock: z.number().int().min(0).default(0),
+        // Doba dodání u „Na objednávku“ – volný text, např. „cca 2 týdny“.
+        leadTime: z.string().optional(),
+        // Varianty (velikost, barva…): vlastní cena a počet kusů skladem.
+        variants: z
+          .array(
+            z.object({
+              label: z.string().min(1),
+              price: z.number().int().nonnegative(),
+              stock: z.number().int().min(0).default(0),
+            }),
+          )
+          .optional(),
+        image: image(),
+        gallery: z.array(image()).optional(),
+        imageAlt: z.string().optional(),
+        featured: z.boolean().default(false),
+        order: z.number().default(100),
+        published: z.boolean().default(true),
+      })
+      .superRefine((data, ctx) => {
+        if (!data.variants?.length && data.price === undefined) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['price'],
+            message: 'Vyplňte cenu, nebo alespoň jednu variantu.',
+          });
+        }
+      }),
 });
 
 const categories = defineCollection({
@@ -89,6 +112,18 @@ const pages = defineCollection({
             image: image(),
             caption: z.string().optional(),
             alt: z.string().optional(),
+          }),
+        )
+        .optional(),
+
+      // Akce a novinky
+      posts: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            date: z.string().optional(),
+            text: z.string().optional(),
+            image: image().optional(),
           }),
         )
         .optional(),

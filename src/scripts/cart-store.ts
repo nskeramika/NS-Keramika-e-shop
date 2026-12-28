@@ -1,5 +1,7 @@
 export interface CartItem {
   slug: string;
+  /** Vybraná varianta (velikost/barva); prázdné = produkt bez variant. */
+  variant?: string;
   title: string;
   price: number;
   image: string;
@@ -11,6 +13,11 @@ export interface CartItem {
 
 const STORAGE_KEY = 'ns-keramika-cart-v1';
 export const CART_EVENT = 'cart:change';
+
+/** Unikátní klíč řádku košíku – stejný produkt v různých variantách jsou samostatné řádky. */
+export function itemKey(item: Pick<CartItem, 'slug' | 'variant'>): string {
+  return item.variant ? `${item.slug}::${item.variant}` : item.slug;
+}
 
 function hasStorage(): boolean {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
@@ -37,6 +44,7 @@ export function readCart(): CartItem[] {
       })
       .map((i) => ({
         ...i,
+        variant: typeof i.variant === 'string' && i.variant ? i.variant : undefined,
         image: typeof i.image === 'string' ? i.image : '',
         qty: Math.max(1, Math.floor(i.qty)),
         max: typeof i.max === 'number' ? i.max : 0,
@@ -54,7 +62,8 @@ export function writeCart(items: CartItem[]): void {
 
 export function addItem(item: Omit<CartItem, 'qty'>, qty = 1, toast?: (msg: string) => void): number {
   const cart = readCart();
-  const existing = cart.find((i) => i.slug === item.slug);
+  const key = itemKey(item);
+  const existing = cart.find((i) => itemKey(i) === key);
   const max = item.max && item.max > 0 ? item.max : 0;
   const wanted = existing ? existing.qty + qty : qty;
   const finalQty = max ? Math.min(wanted, max) : wanted;
@@ -66,8 +75,9 @@ export function addItem(item: Omit<CartItem, 'qty'>, qty = 1, toast?: (msg: stri
     existing.image = item.image;
     existing.alt = item.alt;
     existing.max = max;
+    existing.variant = item.variant || undefined;
   } else {
-    cart.push({ ...item, qty: finalQty, max });
+    cart.push({ ...item, variant: item.variant || undefined, qty: finalQty, max });
   }
 
   writeCart(cart);
@@ -78,17 +88,17 @@ export function addItem(item: Omit<CartItem, 'qty'>, qty = 1, toast?: (msg: stri
   return finalQty;
 }
 
-export function updateQty(slug: string, qty: number): void {
+export function updateQty(key: string, qty: number): void {
   const cart = readCart();
-  const item = cart.find((i) => i.slug === slug);
+  const item = cart.find((i) => itemKey(i) === key);
   if (!item) return;
   const next = Math.max(1, Math.floor(qty));
   item.qty = item.max && item.max > 0 ? Math.min(next, item.max) : next;
   writeCart(cart);
 }
 
-export function removeItem(slug: string): void {
-  writeCart(readCart().filter((i) => i.slug !== slug));
+export function removeItem(key: string): void {
+  writeCart(readCart().filter((i) => itemKey(i) !== key));
 }
 
 export function clearCart(): void {

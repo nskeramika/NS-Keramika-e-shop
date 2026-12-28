@@ -65,7 +65,7 @@ content:
       - name: price
         label: Cena (Kč)
         type: number
-        required: true
+        description: Cena za kus. Když níže vyplníš varianty (velikosti/barvy), cena se řídí variantami a tady můžeš nechat cenu nejnižší varianty.
         options:
           min: 0
           step: 1
@@ -81,16 +81,47 @@ content:
         options:
           values:
             - { value: in_stock, label: Skladem }
-            - { value: made_to_order, label: Na objednávku (cca 3 týdny) }
+            - { value: made_to_order, label: Na objednávku }
             - { value: sold_out, label: Vyprodáno }
+      - name: leadTime
+        label: Doba dodání u „Na objednávku“
+        type: string
+        description: 'Nepovinné. Např. „cca 2 týdny“ nebo „4–5 týdnů“. Když necháš prázdné, zobrazí se „cca 3 týdny“.'
       - name: stock
         label: Počet kusů skladem
         type: number
         default: 0
-        description: Počet kusů, které máte fyzicky skladem. U „Na objednávku“ můžete nechat 0.
+        description: Počet kusů, které máte fyzicky skladem. U „Na objednávku“ můžete nechat 0. Při vyplněných variantách se počet kusů řídí u každé varianty zvlášť.
         options:
           min: 0
           step: 1
+      - name: variants
+        label: Varianty (velikost, barva…)
+        type: object
+        description: 'Nepovinné. Pro jednu položku s více velikostmi nebo barvami. Zákazník si vybere variantu a podle ní se řídí cena i počet kusů skladem.'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label} – {price} Kč'
+        fields:
+          - name: label
+            label: Název varianty (např. „Velká – modrá“)
+            type: string
+            required: true
+          - name: price
+            label: Cena (Kč)
+            type: number
+            required: true
+            options:
+              min: 0
+              step: 1
+          - name: stock
+            label: Počet kusů skladem
+            type: number
+            default: 0
+            options:
+              min: 0
+              step: 1
       - name: image
         label: Fotka
         type: image
@@ -332,6 +363,51 @@ content:
         type: boolean
         default: true
         description: Když vypneš, Galerie zmizí z menu i z webu. Obsah zůstane uložený.
+
+  - name: akce
+    label: Prodejní akce a novinky
+    icon: Calendar01
+    type: file
+    path: src/content/pages/akce-a-novinky.md
+    operations: false
+    fields:
+      - name: title
+        hidden: true
+        type: string
+      - name: heading
+        label: Nadpis stránky
+        type: string
+      - name: lead
+        label: Úvodní text
+        type: text
+      - name: posts
+        label: Novinky a akce
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Nadpis (např. „Vánoční sleva 15 %“)
+            type: string
+            required: true
+          - name: date
+            label: Datum nebo období (nepovinné)
+            type: string
+          - name: text
+            label: Text
+            type: text
+          - name: image
+            label: Fotka (nepovinná)
+            type: image
+            options:
+              media: site
+      - name: visible
+        label: Zobrazit stránku Akce a novinky v menu a na webu
+        type: boolean
+        default: true
+        description: Když vypneš, stránka zmizí z menu i z webu. Obsah zůstane uložený.
 
   - name: doprava
     label: Doprava a balné

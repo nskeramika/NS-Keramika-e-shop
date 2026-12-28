@@ -1,6 +1,7 @@
 import {
   CART_EVENT,
   formatPrice,
+  itemKey,
   readCart,
   removeItem,
   updateQty,
@@ -123,6 +124,10 @@ function renderItems(cart: CartItem[]): void {
     titleLink.textContent = item.title;
     info.appendChild(titleLink);
 
+    if (item.variant) {
+      info.appendChild(el('p', 'mt-0.5 text-sm text-muted', `Varianta: ${item.variant}`));
+    }
+
     const priceLine = el(
       'p',
       'mt-1 text-sm text-muted',
@@ -136,7 +141,7 @@ function renderItems(cart: CartItem[]): void {
     minus.type = 'button';
     minus.setAttribute('aria-label', `Snížit počet ${item.title}`);
     minus.dataset.cartStep = '-1';
-    minus.dataset.slug = item.slug;
+    minus.dataset.key = itemKey(item);
     qtyWrap.appendChild(minus);
     const qty = el('span', 'w-7 text-center text-sm font-medium', String(item.qty));
     qty.setAttribute('aria-live', 'polite');
@@ -145,7 +150,7 @@ function renderItems(cart: CartItem[]): void {
     plus.type = 'button';
     plus.setAttribute('aria-label', `Zvýšit počet ${item.title}`);
     plus.dataset.cartStep = '1';
-    plus.dataset.slug = item.slug;
+    plus.dataset.key = itemKey(item);
     qtyWrap.appendChild(plus);
     controls.appendChild(qtyWrap);
 
@@ -158,7 +163,7 @@ function renderItems(cart: CartItem[]): void {
     right.appendChild(lineTotal);
     const remove = el('button', 'text-xs text-muted underline underline-offset-4 hover:text-clay', 'Odebrat');
     remove.type = 'button';
-    remove.dataset.cartRemove = item.slug;
+    remove.dataset.cartRemove = itemKey(item);
     right.appendChild(remove);
     controls.appendChild(right);
     info.appendChild(controls);
@@ -286,12 +291,12 @@ if (itemsEl) {
     if (!(target instanceof Element)) return;
     const stepBtn = target.closest<HTMLButtonElement>('[data-cart-step]');
     if (stepBtn) {
-      const slug = stepBtn.dataset.slug;
-      if (!slug) return;
+      const key = stepBtn.dataset.key;
+      if (!key) return;
       const cart = readCart();
-      const item = cart.find((i) => i.slug === slug);
+      const item = cart.find((i) => itemKey(i) === key);
       if (!item) return;
-      updateQty(slug, item.qty + Number(stepBtn.dataset.cartStep ?? '0'));
+      updateQty(key, item.qty + Number(stepBtn.dataset.cartStep ?? '0'));
       return;
     }
     const removeBtn = target.closest<HTMLButtonElement>('[data-cart-remove]');
@@ -367,7 +372,7 @@ if (checkoutBtn) {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          items: cart.map(({ slug, qty }) => ({ slug, qty })),
+          items: cart.map(({ slug, variant, qty }) => ({ slug, variant, qty })),
           shipping: shipping.id,
           pickupPoint: isPickup ? currentPickup : undefined,
           customer: isPickup

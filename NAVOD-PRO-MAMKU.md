@@ -5,17 +5,19 @@
 1. Otevři **app.pagescms.org**.
 2. Přihlas se e-mailem, na který jsi dostala pozvánku (musí to být stejný e-mail).
 3. Otevři projekt **ns-keramika**.
-4. Vlevo uvidíš **Keramika (produkty)**, **Kategorie e-shopu (sekce)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Galerie**, **Doprava a balné**, **Fotky produktů**, **Fotky na web** a **Fotky do galerie**.
+4. Vlevo uvidíš **Keramika (produkty)**, **Kategorie e-shopu (sekce)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Galerie**, **Prodejní akce a novinky**, **Doprava a balné**, **Fotky produktů**, **Fotky na web** a **Fotky do galerie**.
 
 ## 2. Přidat nový výrobek
 
 1. Klikni na **Keramika (produkty)** → **New entry** (nebo **Přidat**).
 2. Vyplň formulář:
    - **Název** – např. „Hrnek na kávu“.
-   - **Cena (Kč)** – jen číslo, např. `320`.
+   - **Cena (Kč)** – jen číslo, např. `320`. Když níže vyplníš varianty, cena se řídí variantami a tady můžeš nechat cenu nejnižší varianty.
    - **Krátký popis** – 1–2 věty, které uvidí zákazník.
    - **Stav** – vyber **Skladem**, **Na objednávku** nebo **Vyprodáno**.
-   - **Počet kusů skladem** – kolik kusů máš opravdu na dílně. U „Na objednávku“ můžeš nechat 0.
+   - **Doba dodání u „Na objednávku“** – nepovinné. Napiš třeba „cca 2 týdny“ nebo „4–5 týdnů“. Když necháš prázdné, zobrazí se „cca 3 týdny“.
+   - **Počet kusů skladem** – kolik kusů máš opravdu na dílně. U „Na objednávku“ můžeš nechat 0. Když vyplníš varianty, počet kusů se zadává u každé varianty zvlášť.
+   - **Varianty (velikost, barva…)** – nepovinné. Když máš jeden výrobek ve více velikostech nebo barvách, přidej řádky variant: **Název varianty** (např. „Velká – modrá“), **Cena (Kč)** a **Počet kusů skladem**. Zákazník si pak na stránce výrobku vybere variantu a podle ní se změní cena i dostupnost. Nemusíš tedy dělat pět samostatných výrobků.
    - **Fotka** – klikni na **Upload** / **Vybrat**, vyber fotku z telefonu. Max. velikost 15 MB; web si fotku sám zmenší.
    - **Popis fotky** – krátce, co je na fotce (např. „Hnědá glazovaná mísa“).
    - **Kategorie (sekce)** – vyber, kam výrobek patří (sekce přidáváš v položce **Kategorie e-shopu (sekce)**).
@@ -69,7 +71,29 @@ Stránka zmizí z menu i z úvodní stránky a na webu bude jen hláška, že je
    - e-mail a telefon zákazníka.
 3. Keramiku pečlivě zabal a pošli Zásilkovnou.
 4. Po odeslání sniž počet kusů v produktu (nebo nastav **Vyprodáno**).
-5. Obsahuje-li objednávka kus **„Na objednávku“**, vyrob ho a odešli, až bude hotový (obvykle do 3 týdnů).
+5. Obsahuje-li objednávka kus **„Na objednávku“**, vyrob ho a odešli, až bude hotový (dobu dodání najdeš u výrobku; výchozí je cca 3 týdny).
+
+## 12. Prodejní akce a novinky
+
+1. Vlevo klikni na **Prodejní akce a novinky**.
+2. Do seznamu **Novinky a akce** přidej položku („Add“ / „+“):
+   - **Nadpis** – např. „Vánoční sleva 15 %“.
+   - **Datum nebo období** – nepovinné, např. „do 24. 12. 2026“.
+   - **Text** – co chceš zákazníkům říct.
+   - **Fotka** – nepovinná (knihovna **Fotky na web**).
+3. Klikni na **Save**. Novinka se hned objeví na stránce **Akce a novinky** a v menu.
+4. Kdybys stránku chtěla dočasně schovat, vypni **Zobrazit stránku Akce a novinky v menu a na webu**. Obsah se nemaže.
+
+## 13. Varianty výrobku – příklad
+
+Hrnek ve dvou velikostech:
+
+1. V produktu vyplň **Název**, **Krátký popis**, **Fotka** a **Stav**.
+2. V poli **Varianty (velikost, barva…)** přidej dvě položky:
+   - `Malá` – cena `280`, skladem `3`
+   - `Velká` – cena `350`, skladem `1`
+3. Klikni na **Save**. Zákazník u výrobku uvidí výběr varianty, u každé cenu a počet kusů; v e-shopu se cena zobrazí jako „od 280 Kč“.
+4. Když některá varianta dojde, přepiš u ní počet kusů na `0` (u „Skladem“ se pak zobrazí jako vyprodaná, u „Na objednávku“ ji lze dál objednat).
 
 ## 8. Jak fotit
 

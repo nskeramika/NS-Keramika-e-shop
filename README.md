@@ -8,6 +8,8 @@ Jednoduchý, rychlý a vkusný e-shop pro ruční keramiku. Statický frontend v
 - **Produkty:** Markdown soubory v `src/content/products/`, spravované přes Pages CMS
 - **Texty a fotky na webu:** úvodní stránka, O mně a Kurzy jsou v `src/content/pages/` a dají se upravovat ve stejném formuláři v Pages CMS
 - **Galerie:** samostatná stránka `/galerie` s fotkami, které nemusí být v e-shopu (stejný CMS, knihovna `Fotky do galerie`)
+- **Akce a novinky:** stránka `/akce-a-novinky` se seznamem novinek a akcí (CMS položka **Prodejní akce a novinky**, pole `posts`); vypíná se přepínačem `visible` a zmizí z menu i webu
+- **Varianty produktů:** nepovinné pole `variants` (název, cena, počet kusů) — jeden produkt může mít více velikostí/barev, zákazník si vybere variantu a cena i sklad se řídí jí; bez variant funguje původní chování. U „Na objednávku“ lze zadat vlastní dobu dodání (`leadTime`)
 - **Skrytí Kurzů:** v CMS přepínač „Zobrazit stránku Kurzy na webu“ (v `kurzy.md` pole `visible`) — bez mazání obsahu
 - **Fotky:** nahrané přímo z mobilu do `src/assets/products/`, při buildu se automaticky zmenší a převedou na WebP
 - **Košík:** v prohlížeči (localStorage), bez registrace zákazníka
@@ -35,6 +37,7 @@ Pro zkoušku bez Stripe klíče stačí košík; tlačítko „Pokračovat k pla
 npm run dev      # vývojový server
 npm run build    # produkční build do dist/
 npm run check    # typová kontrola
+npm test         # unit testy (varianty, sklad, košík, validace objednávky)
 ```
 
 ## Struktura projektu
@@ -51,10 +54,12 @@ src/
   data/site.ts              kontakty, ceny dopravy, kategorie
   layouts/BaseLayout.astro  hlavní šablona, SEO, fonty
   lib/                      pomocné funkce (ceny, stav skladu, env)
+  lib/order-items.ts        validace položek košíku (ceny, varianty, sklad)
   pages/                    všechny stránky + API endpointy
     api/checkout.ts         vytvoří Stripe Checkout Session
     api/stripe-webhook.ts   ověří podpis a pošle e-mail s objednávkou
   scripts/                  košík (localStorage) a logika košíku
+  content/pages/akce-a-novinky.md  akce a novinky (CMS)
   styles/global.css         Tailwind theme + komponenty
   assets/products/          fotky produktů (CMS sem nahrává)
   assets/site/              hero a fotka do sekce O mně
@@ -141,7 +146,7 @@ Nejdřív vše v **Test mode** (v Stripe Dashboard přepínač vpravo nahoře).
 
 1. Přihlas se na [app.pagescms.org](https://app.pagescms.org) svým **GitHub** účtem.
 2. Nainstaluj GitHub App na účet, kde je repozitář, a otevři projekt `ns-keramika`.
-3. Pages CMS načte `.pages.yml`; vlevo se objeví **Keramika (produkty)**, **Úvodní stránka**, **O mně**, **Kurzy** a dvě knihovny fotek (**Fotky produktů**, **Fotky na web**).
+3. Pages CMS načte `.pages.yml`; vlevo se objeví **Keramika (produkty)**, **Kategorie e-shopu (sekce)**, **Úvodní stránka**, **O mně**, **Kurzy**, **Galerie**, **Prodejní akce a novinky**, **Doprava a balné** a knihovny fotek (**Fotky produktů**, **Fotky na web**, **Fotky do galerie**).
 4. Otevři existující produkt nebo některou ze stránek, zkontroluj pole, případně přidej nový výrobek.
 5. **Pozvat mamku:** v projektu otevři **Collaborators** → **Invite collaborator** → zadej její e-mail. Mamka dostane pozvánku e-mailem, přihlásí se stejnou adresou a **nepotřebuje GitHub účet** — jen formulář.
 

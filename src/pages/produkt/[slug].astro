@@ -4,12 +4,21 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import {
-  badgeClass,
-  badgeText,
+  firstAvailableVariant,
   formatPrice,
+  getVariants,
+  isProductAvailable,
+  madeToOrderNote,
   maxForCart,
   sortProducts,
   stockText,
+  variantAvailable,
+  variantBadgeClass,
+  variantBadgeText,
+  variantMaxForCart,
+  variantStockText,
+  badgeClass,
+  badgeText,
 } from '../../lib/products';
 import { site } from '../../data/site';
 
@@ -30,8 +39,21 @@ interface Props {
 const { product } = Astro.props;
 const p = product.data;
 const { Content } = await render(product);
-const max = maxForCart(product);
-const soldOut = p.status === 'sold_out';
+const variants = getVariants(product);
+const hasVariantOptions = variants.length > 0;
+const initialVariant = hasVariantOptions ? firstAvailableVariant(product) : null;
+const soldOut = !isProductAvailable(product);
+const initialPrice = initialVariant ? initialVariant.price : (p.price ?? 0);
+const initialStockText = initialVariant
+  ? variantStockText(product, initialVariant)
+  : stockText(product);
+const initialBadgeText = initialVariant
+  ? variantBadgeText(product, initialVariant)
+  : badgeText(product);
+const initialBadgeClass = initialVariant
+  ? variantBadgeClass(product, initialVariant)
+  : badgeClass(product);
+const max = initialVariant ? variantMaxForCart(product, initialVariant) : maxForCart(product);
 
 const all = await getCollection('products', ({ data }) => data.published);
 const related = sortProducts(all.filter((item) => item.id !== product.id)).slice(0, 3);
@@ -72,7 +94,7 @@ const gallery = await Promise.all(
       <div class="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
         <div>
           <div class="relative overflow-hidden rounded-[28px] border border-line bg-sand">
-            <span class={badgeClass(product)}>{badgeText(product)}</span>
+            <span class={initialBadgeClass} data-badge>{initialBadgeText}</span>
             <img
               data-gallery-main
               src={gallery[0].src}
@@ -109,9 +131,52 @@ const gallery = await Promise.all(
           <p class="mt-3 text-lg text-muted">{p.description}</p>
 
           <div class="mt-6 flex flex-wrap items-center gap-4">
-            <span class="text-3xl font-semibold tracking-tight">{formatPrice(p.price)}</span>
-            <span class="rounded-full bg-surface px-3 py-1 text-[13px] text-muted ring-1 ring-line">{stockText(product)}</span>
+            <span class="text-3xl font-semibold tracking-tight" data-price-display>{formatPrice(initialPrice)}</span>
+            <span class="rounded-full bg-surface px-3 py-1 text-[13px] text-muted ring-1 ring-line" data-stock-display>{initialStockText}</span>
           </div>
+
+          {hasVariantOptions && (
+            <fieldset class="mt-6">
+              <legend class="text-sm font-medium text-muted">Vyberte variantu</legend>
+              <div class="mt-3 grid gap-2 sm:grid-cols-2">
+                {variants.map((variant) => {
+                  const available = variantAvailable(product, variant);
+                  const selected = initialVariant?.label === variant.label;
+                  return (
+                    <label
+                      class:list={[
+                        'flex cursor-pointer flex-col gap-0.5 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors has-[:checked]:border-ink has-[:checked]:bg-cream',
+                        {
+                          'cursor-not-allowed opacity-55': !available,
+                        },
+                      ]}
+                    >
+                      <input
+                        type="radio"
+                        name="variant"
+                        value={variant.label}
+                        class="sr-only"
+                        checked={selected}
+                        disabled={!available}
+                        data-variant-option
+                        data-label={variant.label}
+                        data-price={variant.price}
+                        data-stock-text={variantStockText(product, variant)}
+                        data-badge-text={variantBadgeText(product, variant)}
+                        data-badge-class={variantBadgeClass(product, variant)}
+                        data-max={variantMaxForCart(product, variant)}
+                      />
+                      <span class="flex items-baseline justify-between gap-2">
+                        <strong class="font-medium">{variant.label}</strong>
+                        <span class="text-sm font-semibold">{formatPrice(variant.price)}</span>
+                      </span>
+                      <span class="text-xs text-muted">{variantStockText(product, variant)}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
 
           {hasBody && (
             <div class="mt-6 space-y-4 text-muted">
@@ -152,7 +217,8 @@ const gallery = await Promise.all(
                   data-add-to-cart
                   data-slug={product.id}
                   data-title={p.title}
-                  data-price={p.price}
+                  data-price={initialPrice}
+                  data-variant={initialVariant?.label ?? ''}
                   data-image={p.image.src}
                   data-alt={p.imageAlt ?? p.title}
                   data-max={max}
@@ -163,7 +229,7 @@ const gallery = await Promise.all(
             )}
             <p class="mt-4 text-xs leading-relaxed text-muted">
               {p.status === 'made_to_order'
-                ? 'Kus vyrábím na objednávku — obvykle do 3 týdnů. Po dokončení zásilku odešlu Zásilkovnou.'
+                ? `Kus vyrábím na objednávku — ${madeToOrderNote(product)}. Po dokončení zásilku odešlu Zásilkovnou.`
                 : 'Skladem odesílám obvykle do 2–3 pracovních dnů. Doprava Zásilkovnou na výdejní místo nebo na adresu.'}
             </p>
           </div>
@@ -197,6 +263,8 @@ const gallery = await Promise.all(
 </BaseLayout>
 
 <script>
+  import { formatPrice } from '../../lib/products';
+
   const mainImage = document.querySelector<HTMLImageElement>('[data-gallery-main]');
   const thumbs = document.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]');
 
@@ -211,4 +279,39 @@ const gallery = await Promise.all(
       });
     });
   }
+
+  const variantInputs = document.querySelectorAll<HTMLInputElement>('[data-variant-option]');
+  const priceDisplay = document.querySelector<HTMLElement>('[data-price-display]');
+  const stockDisplay = document.querySelector<HTMLElement>('[data-stock-display]');
+  const badgeDisplay = document.querySelector<HTMLElement>('[data-badge]');
+  const addButton = document.querySelector<HTMLButtonElement>('[data-add-to-cart]');
+  const qtyInput = document.querySelector<HTMLInputElement>('[data-qty-input]');
+
+  function applyVariant(input: HTMLInputElement): void {
+    const data = input.dataset;
+    const price = Number(data.price ?? '0');
+    if (priceDisplay && Number.isFinite(price)) priceDisplay.textContent = formatPrice(price);
+    if (stockDisplay) stockDisplay.textContent = data.stockText ?? '';
+    if (badgeDisplay) {
+      badgeDisplay.textContent = data.badgeText ?? '';
+      badgeDisplay.className = data.badgeClass ?? 'badge';
+    }
+    const max = Number(data.max ?? '0');
+    if (qtyInput) {
+      if (max > 0) qtyInput.max = String(max);
+      else qtyInput.removeAttribute('max');
+      if (max > 0 && Number(qtyInput.value) > max) qtyInput.value = String(max);
+    }
+    if (addButton) {
+      addButton.dataset.price = String(price);
+      addButton.dataset.max = String(max);
+      addButton.dataset.variant = data.label ?? '';
+    }
+  }
+
+  variantInputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      if (input.checked) applyVariant(input);
+    });
+  });
 </script>

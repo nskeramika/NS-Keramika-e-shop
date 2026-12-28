@@ -1,0 +1,80 @@
+---
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
+
+const entry = await getEntry('pages', 'akce-a-novinky');
+if (!entry) throw new Error('Chybí obsah stránky Akce a novinky.');
+const page = entry.data;
+const visible = page.visible !== false;
+
+const posts = await Promise.all(
+  (page.posts ?? []).map(async (post) => {
+    const image = post.image
+      ? await getImage({ src: post.image, width: 900, format: 'webp', quality: 82 })
+      : null;
+    return {
+      title: post.title,
+      date: post.date?.trim() ?? '',
+      text: post.text?.trim() ?? '',
+      imageSrc: image?.src ?? '',
+    };
+  }),
+);
+---
+
+<BaseLayout
+  title={page.title}
+  description="Prodejní akce a novinky z dílny NS keramika — nové kousky, slevy a chystané události."
+  noindex={!visible}
+>
+  {!visible ? (
+    <section class="pb-20 pt-20 md:pt-24">
+      <div class="wrap max-w-2xl text-center">
+        <span class="eyebrow justify-center">Dočasně skryto</span>
+        <h1 class="text-[clamp(34px,4vw,54px)] leading-[1.05] tracking-[-0.03em]">Tato stránka teď není dostupná</h1>
+        <p class="mx-auto mt-5 max-w-[46ch] text-muted">Sekce akcí a novinek je momentálně skrytá. Ozvěte se mi prosím e-mailem nebo telefonicky.</p>
+        <a class="btn btn-primary mt-8" href="/">Zpět na úvod</a>
+      </div>
+    </section>
+  ) : (
+    <section class="pb-20 pt-14 md:pt-16">
+      <div class="wrap">
+        <span class="eyebrow">Akce a novinky</span>
+        <h1 class="max-w-[16ch] text-[clamp(42px,5.2vw,70px)] leading-[1.03] tracking-[-0.03em]">{page.heading}</h1>
+        {page.lead && <p class="mt-5 max-w-[56ch] text-lg text-muted">{page.lead}</p>}
+
+        {posts.length ? (
+          <div class="mt-10 grid gap-7 md:grid-cols-2">
+            {posts.map((post) => (
+              <article class="card flex flex-col">
+                {post.imageSrc && (
+                  <img
+                    src={post.imageSrc}
+                    alt={post.title}
+                    class="aspect-[16/10] w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div class="flex flex-1 flex-col p-6">
+                  {post.date && (
+                    <span class="text-xs uppercase tracking-[0.14em] text-clay">{post.date}</span>
+                  )}
+                  <h2 class="mt-2 text-2xl leading-tight">{post.title}</h2>
+                  {post.text && <p class="mt-2 whitespace-pre-line text-muted">{post.text}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="mt-10 rounded-2xl border border-line bg-surface p-8 text-muted">
+            Zatím tu nejsou žádné novinky ani akce. Zastavte se prosím později.
+          </p>
+        )}
+      </div>
+    </section>
+  )}
+</BaseLayout>
