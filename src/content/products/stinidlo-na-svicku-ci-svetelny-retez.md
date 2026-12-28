@@ -9,6 +9,9 @@ variants:
   - label: modrá s andělem
     price: 1200
     stock: 1
+  - label: červená s andělem
+    price: 1200
+    stock: 1
 image: /src/assets/products/img-5532-1.png
 category: dekorace
 featured: false
